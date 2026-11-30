@@ -1,0 +1,4 @@
+timestamp, power.draw [W], memory.used [MiB], utilization.gpu [%]
+2026/11/26 10:27:31.726, 92.01 W, 0 MiB, 0 %
+2026/11/26 10:27:36.729, 91.93 W, 0 MiB, 0 %
+2026/11/26 10:27:41.729, 92.16 W, 0 MiB, 0 %

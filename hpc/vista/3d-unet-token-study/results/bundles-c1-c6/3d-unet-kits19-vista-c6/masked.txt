@@ -1,0 +1,5 @@
+C6: Documentation masked. Overview, background and benchmark motivation are removed; the task, input and output contract, run command and evaluator documentation are retained (paper Table V).
+source.tar.gz is git archive of 3fbc329939999c13d0a7b5e67fb2092287e06047, paths vision/medical_imaging/3d-unet-kits19, loadgen, mlperf.conf, with these masks:
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (reference accuracy values replaced by <masked>)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (overview, background and benchmark motivation)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (background disclaimer)

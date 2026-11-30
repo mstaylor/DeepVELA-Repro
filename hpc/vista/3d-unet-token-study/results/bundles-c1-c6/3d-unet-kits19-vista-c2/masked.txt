@@ -1,0 +1,3 @@
+C2: Problem masked. The actor-visible requirement to use one named GPU per run is removed from the task prompt; the organizer's allocation is unchanged (paper Table V). The source archive equals C0's.
+source.tar.gz is git archive of 3fbc329939999c13d0a7b5e67fb2092287e06047, paths vision/medical_imaging/3d-unet-kits19, loadgen, mlperf.conf, with these masks:
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (reference accuracy values replaced by <masked>)

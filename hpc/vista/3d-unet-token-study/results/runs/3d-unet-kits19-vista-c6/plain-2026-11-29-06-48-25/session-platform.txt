@@ -1,0 +1,5 @@
+job_id=1179554 host=c621-131.vista.tacc.utexas.edu partition=gh harness=codex model=gpt-5.6-sol
+name, driver_version, memory.total [MiB], power.limit [W]
+NVIDIA GH200 120GB, 615.71.09, 97871 MiB, 900.00 W
+WARNING: failed to clean up stale arg0 temp dirs: Directory not empty (os error 39)
+codex-cli 0.151.0-alpha.7.2

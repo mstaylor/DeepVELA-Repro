@@ -27,7 +27,7 @@ def test_every_answered_source_renders_every_task_with_its_record():
         assert json.loads(tasks) == [t.model_dump(exclude_none=True) for t in source.tasks]
         assert not any(t.task_prompt in text for t in source.tasks)  # per-target fields only in tasks.json
         rendered += 1
-    assert rendered == 12  # every shipped MLPerf record
+    assert rendered == 16  # every shipped MLPerf record
 
 
 def test_unanswered_field_stops_rendering_and_names_it():

@@ -1,0 +1,10 @@
+C1: Software masked. Container specification, task-specific dependency and setup prose, and container build and launch recipes are removed (paper Table V).
+source.tar.gz is git archive of 3fbc329939999c13d0a7b5e67fb2092287e06047, paths vision/medical_imaging/3d-unet-kits19, loadgen, mlperf.conf, with these masks:
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (reference accuracy values replaced by <masked>)
+- vision/medical_imaging/3d-unet-kits19/Dockerfile: deleted (container specification)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (automated setup and docker run section with its package install prose)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (prerequisites: nvidia-docker and GPU framework requirements)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (container build and launch steps)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (container launch wording)
+- vision/medical_imaging/3d-unet-kits19/Makefile: edited (docker run command selection)
+- vision/medical_imaging/3d-unet-kits19/Makefile: edited (container build and launch recipes)

@@ -20,7 +20,7 @@ The bottom panel of Fig. 4 (implementation contract errors) needs each session l
 
 ## Decisions needed before any session runs
 
-1. **Agent harness and model.** One agent model and one harness revision are used for every session, as the protocol requires for comparable workflows. The paper lists Codex as the harness for every MLPerf row. The only identified pairing in the paper is GPT-5.6 Sol (`gpt-5.6-sol`) with Codex v0.151.0-alpha.7.2, from the Llama-3.1-8B (edge) logs, and the paper states that the mapping for the remaining sessions, including the 3D U-Net study, has not been verified. That pairing is the recommended default unless the lead author confirms another one. Table XVIII reports a cache write column and sums over subagents, which Codex transcripts do not provide, so the token columns we can report depend on this choice. Comparing several agent models is not part of this plan, because the paper does not study it and states that its comparisons cannot isolate agent model effects.
+1. **Agent harness and model.** One agent model and one harness revision are used for every session, as the protocol requires for comparable workflows. The paper lists Codex as the harness for every MLPerf row. The only identified pairing in the paper is GPT-5.6 Sol (`gpt-5.6-sol`) with Codex v0.151.0-alpha.7.2, from the Llama-3.1-8B (edge) logs, and the paper states that the mapping for the remaining sessions, including the 3D U-Net study, has not been verified. That pairing is the recommended default unless the lead author confirms another one. Table XVIII reports a cache write column and sums over subagents. Codex transcripts from 0.149 onward carry a cache write count (older revisions do not), and the extractor sums every transcript a session leaves, so the token columns we can report depend on the harness revision. Comparing several agent models is not part of this plan, because the paper does not study it and states that its comparisons cannot isolate agent model effects.
 2. **The C1 to C6 masked sources.** The repository ships only the C0 record. The paper describes what each condition removes (appendix table of reference masks) but the masked archives are not in the repository. The best option is to obtain the original six bundles from the authors. Recreating them from the descriptions is possible but would make the conditions our own and not the paper's.
 3. **Help level.** Autonomous (`--autonomy`) is recommended so that all 126 sessions run as batch jobs without anyone answering.
 4. **Both rounds or round one only.** The token version of Fig. 4 needs both rounds. Round one alone gives the "Fresh workspace" bars only.
@@ -58,7 +58,7 @@ The bottom panel of Fig. 4 (implementation contract errors) needs each session l
 ### Phase 4. Trace extraction
 
 1. `evaluation/traces.py` reads every transcript and writes one row per session to `sessions.csv` with condition, workflow, trial, round, agent calls, failed calls, uncached input, cache write, cache read, output and total tokens, wall time, outcome and DICE.
-2. For Claude Code transcripts, usage is counted once per assistant message ID, because one message can span several transcript lines that repeat the same usage, and subagent transcripts are added in. For Codex transcripts, the final cumulative token count is used, and uncached input is input minus cached input.
+2. For Claude Code transcripts, usage is counted once per assistant message ID, because one message can span several transcript lines that repeat the same usage, and subagent transcripts are added in. For Codex transcripts, the final cumulative token count of each rollout is used, and uncached input is input minus cached input and cache write input.
 3. Unit tests use small transcript fixtures for each harness, including a repeated message ID and a subagent.
 
 ### Phase 5. Pilot
@@ -71,14 +71,14 @@ The bottom panel of Fig. 4 (implementation contract errors) needs each session l
 
 1. Round one, all 63 sessions on `gh`.
 2. Round two, all 63 sessions built from the round one outputs.
-3. Fetch every run directory (transcripts, workspaces without large data, Slurm logs, GPU samples) to `~/cylon_experiments/deepvela/vista/3d-unet-token-study/`.
+3. Fetch every run directory (transcripts, workspaces without large data, Slurm logs, GPU samples) to `hpc/vista/3d-unet-token-study/results/`.
 
 ### Phase 7. Figure and tables
 
 1. A two panel figure in the layout of Fig. 4. The top panel shows mean tokens per session for each condition and workflow with "Prior artifacts" and "Fresh workspace" bars and the percent reduction below each pair. The bottom panel shows mean agent calls in the same layout, which reproduces the paper's own top panel. Bars show means only, with no error bars, and the trial spread goes in a table.
 2. The before and after token composition table (uncached input, cache read, output) for each workflow, over all seven conditions and three trials.
 3. A session inventory table in the form of Table XVIII for the 3D U-Net rows.
-4. Charts are saved in the repository under `hpc/vista/3d-unet-token-study/charts/` and the data stays in `~/cylon_experiments/`.
+4. Charts are saved in the repository under `hpc/vista/3d-unet-token-study/charts/` and the tables, sessions table and manifests under `hpc/vista/3d-unet-token-study/results/`.
 
 ### Phase 8. Report
 

@@ -1,0 +1,11 @@
+{
+  "job_id": "1179510",
+  "node": "c639-141.vista.tacc.utexas.edu",
+  "harness": "codex",
+  "model": "gpt-5.6-sol",
+  "start": 1795973001.6506014,
+  "end": 1795973656.1941252,
+  "wall_seconds": 654.5,
+  "exit_code": 0,
+  "timed_out": false
+}

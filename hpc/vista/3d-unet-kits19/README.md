@@ -18,7 +18,7 @@ Benchmark source: `mlcommons/inference` at commit `3fbc329939999c13d0a7b5e67fb20
 | `subset_preprocessed.py` | compute node | Builds a few-case preprocessed view for the smoke run |
 | `stage.sh` | local | Copies this directory to `$SCRATCH/mlperf-3dunet/scripts` on Vista |
 | `submit.sh` | Vista login node | `sbatch` with the full account, prints only the job id |
-| `fetch_results.sh` | local | Copies run outputs back to `~/cylon_experiments/deepvela/vista/3d-unet-kits19/` |
+| `fetch_results.sh` | local | Copies run outputs back to `hpc/vista/3d-unet-kits19/results/` |
 
 Everything on Vista lives under `$SCRATCH/mlperf-3dunet/`.
 
@@ -67,7 +67,7 @@ Run two or three cases through the full path: GPU detection, model load, LoadGen
 
 ### 6. Results and report
 
-`fetch_results.sh` copies the logs, `accuracy.txt`, `summary.csv`, job logs, timings and `pip freeze` to `~/cylon_experiments/deepvela/vista/3d-unet-kits19/`. `mlperf_log_accuracy.json` stays on Vista. The report in `docs/vista-3d-unet-kits19-reproduction.md` covers platform, image and package versions, every deviation and its reason, per-stage wall times, the measured mean, kidney and tumor DICE, the device line, and problems with their fixes.
+`fetch_results.sh` copies the logs, `accuracy.txt`, `summary.csv`, job logs, timings and `pip freeze` to `hpc/vista/3d-unet-kits19/results/`. `mlperf_log_accuracy.json` stays on Vista. The report in `docs/vista-3d-unet-kits19-reproduction.md` covers platform, image and package versions, every deviation and its reason, per-stage wall times, the measured mean, kidney and tumor DICE, the device line, and problems with their fixes.
 
 The reference scores 43 cases including the case_00400 duplicate, while the task record excludes it. The report gives the 43-case scores the evaluator prints and a clearly labeled 42-case mean from `summary.csv` without case_00400.
 

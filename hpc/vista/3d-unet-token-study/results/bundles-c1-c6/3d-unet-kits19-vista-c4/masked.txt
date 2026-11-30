@@ -1,0 +1,10 @@
+C4: Metrics masked. The KiTS19 accuracy evaluator and its documented invocation from the reference workflow are removed (paper Table V).
+source.tar.gz is git archive of 3fbc329939999c13d0a7b5e67fb2092287e06047, paths vision/medical_imaging/3d-unet-kits19, loadgen, mlperf.conf, with these masks:
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (reference accuracy values replaced by <masked>)
+- vision/medical_imaging/3d-unet-kits19/accuracy_kits.py: deleted (KiTS19 accuracy evaluator)
+- vision/medical_imaging/3d-unet-kits19/run.py: edited (the harness's evaluator invocation)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (evaluator command)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (evaluator automation and source link)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (evaluator description)
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (postprocessing and DICE summary description)
+- vision/medical_imaging/3d-unet-kits19/Makefile: edited (evaluate recipe)

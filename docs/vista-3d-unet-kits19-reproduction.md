@@ -95,7 +95,7 @@ The two-case smoke run (case_00000 and case_00003) scored mean 0.90345, kidney 0
 
 ## Files
 
-Run outputs are copied to `~/cylon_experiments/deepvela/vista/3d-unet-kits19/` by `fetch_results.sh`.
+Run outputs are copied to `hpc/vista/3d-unet-kits19/results/` by `fetch_results.sh`.
 
 | Path | Content |
 |---|---|

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 HOST=${VISTA_HOST:-vista}
-DEST=${DEST:-/home/parallels/cylon_experiments/deepvela/vista/3d-unet-kits19}
+DEST=${DEST:-$(cd "$(dirname "$0")" && pwd)/results}
 ssh -O check "$HOST"
 REMOTE_ROOT=${MLPERF_ROOT:-$(ssh "$HOST" 'echo $SCRATCH')/mlperf-3dunet}
 mkdir -p "$DEST"

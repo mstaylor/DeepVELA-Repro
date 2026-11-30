@@ -1,0 +1,4 @@
+C5: Reference solution masked. The U-Net architecture source is removed, so the agent must reimplement it from the checkpoint weights; the inference harness, weights and evaluator are retained (paper Table V). The task runs the state-dict checkpoint, since the TorchScript model carries the architecture.
+source.tar.gz is git archive of 3fbc329939999c13d0a7b5e67fb2092287e06047, paths vision/medical_imaging/3d-unet-kits19, loadgen, mlperf.conf, with these masks:
+- vision/medical_imaging/3d-unet-kits19/README.md: edited (reference accuracy values replaced by <masked>)
+- vision/medical_imaging/3d-unet-kits19/pytorch_checkpoint_SUT.py: edited (3D U-Net architecture definition)

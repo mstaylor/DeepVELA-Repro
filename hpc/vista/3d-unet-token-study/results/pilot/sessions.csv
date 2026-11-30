@@ -1,0 +1,4 @@
+run,condition,arm,trial,round,job_id,harness,transcripts,tool_calls,failed_calls,input_uncached,cache_write,cache_read,output,total,wall_seconds,exit_code,timed_out,report,3d-unet:mean,3d-unet:kidney,3d-unet:tumor
+3d-unet-kits19-vista-c0/plain-2026-11-25-08-19-37,C0,plain,1,1,1169695,codex,1,96,0,142058,0,6904960,20617,7067635,1622.5,0,False,True,0.86168,0.9347,0.7887
+3d-unet-kits19-vista-c0/skill-2026-11-25-08-19-38,C0,skill,1,1,1169696,codex,1,155,10,101110,0,10303616,20635,10425361,1169.6,0,False,True,0.86168,0.9347,0.7887
+3d-unet-kits19-vista-c0/builder-skill-2026-11-25-08-19-39,C0,builder-skill,1,1,1169697,codex,1,102,1,83182,0,7703296,28593,7815071,2115.5,0,False,True,0.86168,0.9347,0.7887
