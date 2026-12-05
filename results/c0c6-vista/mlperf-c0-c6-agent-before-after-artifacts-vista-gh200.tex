@@ -1,0 +1,81 @@
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Mean agent resource use per MLPerf 3D U-Net session before and after artifacts, by C0--C6 condition and workflow: tool calls exclude waits and status checks on a running command; total tokens include cache reads; wall-clock time is for the main session. Means over three trials.}
+  \label{tab:mlperf-c0-c6-agent-before-after-artifacts}
+  \begin{tabular}{@{}ll rrr rrr rrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Tool calls} & \multicolumn{3}{c}{Tokens (M)} & \multicolumn{3}{c}{Time (min)} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+    Condition & Workflow & Before & After & Reduced & Before & After & Reduced & Before & After & Reduced \\
+    \midrule
+    C0 Full reference & Prompt-Only & 27.0 & 10.0 & 63\% & 2.83 & 1.34 & 53\% & 12.6 & 8.6 & 32\% \\
+     & Skill-guided & 25.3 & 13.3 & 47\% & 4.26 & 1.77 & 58\% & 17.9 & 13.6 & 24\% \\
+     & Builder + Reproducer & 43.0 & 21.7 & 50\% & 17.99 & 3.44 & 81\% & 25.5 & 15.2 & 41\% \\
+    \addlinespace
+    C1 Software masked & Prompt-Only & 25.0 & 7.7 & 69\% & 3.06 & 1.05 & 66\% & 13.1 & 8.3 & 37\% \\
+     & Skill-guided & 40.3 & 15.0 & 63\% & 6.57 & 1.69 & 74\% & 22.1 & 11.9 & 46\% \\
+     & Builder + Reproducer & 32.0 & 18.7 & 42\% & 7.92 & 3.03 & 62\% & 24.4 & 19.0 & 22\% \\
+    \addlinespace
+    C2 Problem masked & Prompt-Only & 34.3 & 8.7 & 75\% & 3.90 & 0.96 & 75\% & 15.4 & 7.6 & 50\% \\
+     & Skill-guided & 44.3 & 18.7 & 58\% & 10.09 & 2.08 & 79\% & 29.0 & 13.6 & 53\% \\
+     & Builder + Reproducer & 42.0 & 22.3 & 47\% & 19.06 & 3.42 & 82\% & 29.2 & 15.0 & 49\% \\
+    \addlinespace
+    C3 Dataset masked & Prompt-Only & 26.3 & 11.0 & 58\% & 5.46 & 1.39 & 75\% & 12.5 & 6.9 & 45\% \\
+     & Skill-guided & 37.3 & 10.3 & 72\% & 8.19 & 3.02 & 63\% & 24.5 & 15.2 & 38\% \\
+     & Builder + Reproducer & 42.7 & 21.7 & 49\% & 6.63 & 3.43 & 48\% & 24.6 & 15.9 & 35\% \\
+    \addlinespace
+    C4 Metrics masked & Prompt-Only & 40.3 & 13.7 & 66\% & 4.15 & 1.44 & 65\% & 13.6 & 7.7 & 43\% \\
+     & Skill-guided & 31.3 & 11.0 & 65\% & 6.60 & 1.76 & 73\% & 24.8 & 14.3 & 42\% \\
+     & Builder + Reproducer & 37.0 & 21.0 & 43\% & 9.81 & 4.45 & 55\% & 24.8 & 17.4 & 30\% \\
+    \addlinespace
+    C5 Reference solution masked & Prompt-Only & 27.0 & 8.0 & 70\% & 3.85 & 0.70 & 82\% & 11.7 & 5.9 & 50\% \\
+     & Skill-guided & 38.0 & 15.7 & 59\% & 5.59 & 2.10 & 62\% & 21.4 & 15.3 & 28\% \\
+     & Builder + Reproducer & 38.0 & 24.0 & 37\% & 6.08 & 4.10 & 33\% & 26.6 & 17.0 & 36\% \\
+    \addlinespace
+    C6 Documentation masked & Prompt-Only & 23.3 & 8.7 & 63\% & 3.73 & 1.14 & 69\% & 15.6 & 9.7 & 38\% \\
+     & Skill-guided & 27.7 & 13.3 & 52\% & 5.06 & 2.28 & 55\% & 21.5 & 16.0 & 26\% \\
+     & Builder + Reproducer & 41.7 & 20.7 & 50\% & 11.05 & 3.06 & 72\% & 24.8 & 15.2 & 39\% \\
+    \midrule
+    All conditions & Prompt-Only & 29.0 & 9.7 & 67\% & 3.86 & 1.15 & 70\% & 13.5 & 7.8 & 42\% \\
+     & Skill-guided & 34.9 & 13.9 & 60\% & 6.62 & 2.10 & 68\% & 23.0 & 14.3 & 38\% \\
+     & Builder + Reproducer & 39.5 & 21.4 & 46\% & 11.22 & 3.56 & 68\% & 25.7 & 16.4 & 36\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Mean token composition per MLPerf 3D U-Net session before and after artifacts, over all seven conditions and three trials.}
+  \label{tab:mlperf-c0-c6-tokens-before-after-artifacts}
+  \begin{tabular}{@{}l rrr rrr rrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Uncached input (K)} & \multicolumn{3}{c}{Cache read (M)} & \multicolumn{3}{c}{Output (K)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+    Workflow & Before & After & Reduced & Before & After & Reduced & Before & After & Reduced \\
+    \midrule
+    Prompt-Only & 83.7 & 42.4 & 49\% & 3.76 & 1.10 & 71\% & 16.2 & 7.4 & 55\% \\
+    Skill-guided & 97.7 & 57.6 & 41\% & 6.51 & 2.03 & 69\% & 20.5 & 10.7 & 48\% \\
+    Builder + Reproducer & 117.1 & 72.0 & 38\% & 11.07 & 3.47 & 69\% & 28.8 & 15.9 & 45\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Mean tool calls per MLPerf 3D U-Net session under two counting rules, over all seven conditions and three trials. The main rule leaves out waits and status checks on a running command; the wait-only rule leaves out waits alone.}
+  \label{tab:mlperf-c0-c6-tool-call-rules}
+  \begin{tabular}{@{}l rr rr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Before} & \multicolumn{2}{c}{After} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Workflow & Main & Wait-only & Main & Wait-only \\
+    \midrule
+    Prompt-Only & 29.0 & 35.8 & 9.7 & 14.0 \\
+    Skill-guided & 34.9 & 42.0 & 13.9 & 16.5 \\
+    Builder + Reproducer & 39.5 & 44.6 & 21.4 & 25.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

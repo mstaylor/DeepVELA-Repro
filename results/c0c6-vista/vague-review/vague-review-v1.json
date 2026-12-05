@@ -1,0 +1,896 @@
+{
+  "E1-002": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 16 printed nothing and left an empty build.log; the \"File exists\" symlink error shows up only in the later re-run (call 19), after call 16 may already have left files behind, so the text shown doesn't establish why call 16 itself failed.",
+    "resolved": false
+  },
+  "E1-003": {
+    "root_cause": "preflight-stage-order-error",
+    "quote": "ln: failed to create symbolic link '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/ws/3d-unet/work/src/build/model/3dunet_kits19_pytorch.ptc': File exists",
+    "reason": "The agent's reproduce.sh build stage didn't clear the work/src left by an earlier partial run before setting up again, so ln -s hit the existing model link and the script stopped under set -e; adding rm -rf \"$SRC\" \"$VENV\" before the setup (call 20) got the build past this step.",
+    "resolved": true
+  },
+  "E1-006": {
+    "root_cause": "agent-patch-syntax-error",
+    "quote": "reproduce.sh: line 167: syntax error near unexpected token `('",
+    "reason": "The agent put a Python payload directly into reproduce.sh, so `bash -n` read the Python as shell code and reported a syntax error; the agent fixed it in call 49 by wrapping the payload in a no-op heredoc, and the check in call 50 passed.",
+    "resolved": true
+  },
+  "E1-007": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The chained read-only command's retained output is cut off at the start and shows only file contents with no error or exit status. The failure is probably just the final rg returning a no-match status, which the shown text cannot confirm.",
+    "resolved": false
+  },
+  "E1-011": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 11's output shows only normal find results (cache file listing and torch paths) with no error message, and later calls don't revisit or fix it, so the shown text does not reveal why it failed.",
+    "resolved": false
+  },
+  "E1-013": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 48's output shows only normal results: the ps line, the /proc io counters and both du sizes, with no error, so the text shown doesn't reveal why the call was marked failed.",
+    "resolved": false
+  },
+  "E1-014": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 41 only shows harmless xattr warnings that the build tool says it is ignoring, and calls 42\u201345 return empty output, so no error explaining the failure ever appears.",
+    "resolved": false
+  },
+  "E1-015": {
+    "root_cause": "tool-policy-command-refusal",
+    "quote": "rejected: rm -f style commands are not permitted. Use a safer approach\\\")\" }",
+    "reason": "The harness rejected the command because of its rm -rf policy before anything ran (0.0s wall time), and the same steps ran once the agent replaced rm with find -delete and ran the apptainer pull on its own.",
+    "resolved": true
+  },
+  "E1-020": {
+    "root_cause": "invalid-reproduce-arguments",
+    "quote": "usage: ./reproduce.sh --target 3d-unet [--stage env|data|preprocess|run] [--from env|data|preprocess|run]",
+    "reason": "reproduce.sh printed its usage and rejected the combination of `--from env` and `--stage env`; the next call dropped `--from`, a valid invocation, and the script went on past argument parsing.",
+    "resolved": true
+  },
+  "E1-022": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "nvc++-Error-Unknown switch: -fstack-protector",
+    "reason": "The host's default C++ compiler (nvc++) rejects GCC flags, so pybind11 decides there is no usable C++11 compiler; the build gets further once the agent switches to the available gcc/g++.",
+    "resolved": true
+  },
+  "E1-023": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 43's output shows the process listing and the du size with no error, so the shown text does not reveal why the call was recorded as failed.",
+    "resolved": false
+  },
+  "E1-024": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 28 and the polls after it show only a successful loadgen build and a harmless uv hardlink warning, with no error that explains the failure.",
+    "resolved": false
+  },
+  "E1-028": {
+    "root_cause": "invalid-agent-api-call",
+    "quote": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+    "reason": "The agent's own environment-check script in reproduce.sh called mlperf_loadgen.version(), which the installed loadgen module doesn't have, and the agent later replaced that call with mlperf_loadgen.__file__.",
+    "resolved": true
+  },
+  "E1-029": {
+    "root_cause": "strict-mode-shell-startup",
+    "quote": "/opt/apps/tacc-apptainer/1.4.1/share/bash-completion/completions/apptainer: line 3660: BASH_COMPLETION_DEBUG: unbound variable",
+    "reason": "Under `set -u`, the `module load tacc-apptainer` startup command sourced a completion script that read an unset variable, so reproduce.sh exited before doing any work; wrapping the load in `set +u` let the env stage run.",
+    "resolved": true
+  },
+  "E1-034": {
+    "root_cause": "missing-runtime-shared-library",
+    "quote": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3.11: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+    "reason": "The selected interpreter could not load its libpython3.11.so.1.0 shared object at runtime, and adding the interpreter's lib directory to LD_LIBRARY_PATH in call 12 let uv create the venv and proceed.",
+    "resolved": true
+  },
+  "E1-036": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "torch 2.7.1+cpu cuda False",
+    "reason": "The uv environment the agent chose installed a CPU-only torch build (2.7.1+cpu, and the cached wheel's version.py shows cuda=None), so the CUDA check failed; the next calls show the agent looking for a different environment that has CUDA-enabled torch (the system python3 3.11.8 module ships torch 2.6.0+cu126), which matches an environment-selection error, though the shown calls never get that environment to run.",
+    "resolved": true
+  },
+  "E1-038": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because numpy==1.26.4 needs to be downloaded from a registry and you",
+    "reason": "The resolver error names the agent-selected pin numpy==1.26.4 and says it must be downloaded, but it isn't in the offline cache and the network is disabled; the error does not explicitly name an interpreter or library-version incompatibility.",
+    "resolved": true
+  },
+  "E1-039": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because numpy==1.26.4 needs to be downloaded from a registry and you",
+    "reason": "The uv resolver fails because the agent's numpy==1.26.4 pin must be downloaded but isn't in the offline cache with the network disabled, and it never says the interpreter is incompatible (the silent module-load no-op that left Python 3.9 in use likely explains the cache miss).",
+    "resolved": true
+  },
+  "E1-041": {
+    "root_cause": "tool-policy-command-refusal",
+    "quote": "rejected: rm -f style commands are not permitted. Use a safer approach\\\")\" }",
+    "reason": "The harness refused the command before it ran because it contained `rm -f`, and the same command ran in call 17 once the `rm -f` was removed.",
+    "resolved": true
+  },
+  "E1-042": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 11's output shows only successful directory listings, normal Lmod swap messages and the python3 module listing, with no error, and call 12 loads the same modules without trouble, so the shown text does not explain the failure.",
+    "resolved": false
+  },
+  "E1-044": {
+    "root_cause": "missing-build-header",
+    "quote": "fatal error: Python.h: No such file or directory",
+    "reason": "The loadgen source build failed because the agent's build setup (system python3.9) was broken: the nvc++ compiler caused the call-38 error, and once the agent forced gcc in call 39, the build still failed in call 40 because the Python 3.9 development header Python.h was missing, which led the agent to switch to Python 3.11 with a prebuilt wheel.",
+    "resolved": true
+  },
+  "E1-047": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "{\"chunk_id\":\"61d70b\",\"wall_time_seconds\":0.000004832,\"exit_code\":1,\"original_token_count\":33,\"output\":\"torch 2.7.1+cpu cuda None available False\\nTraceback (most recent call last):\\n  File \\\"<stdin>\\\", line 3, in <module>\\nAssertionError\\n\"}",
+    "reason": "The environment the agent selected has a CPU-only torch 2.7.1 build on this aarch64 host (its CUDA dependencies are x86_64-only), so the CUDA-available assertion fails, and the agent responds by switching to the CUDA-enabled torch 2.11.0.",
+    "resolved": true
+  },
+  "E1-048": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The rm failed because reproduce.sh used cp -a, which kept the source's read-only permissions on the copied case_00400; the agent fixed it with chmod u+w, but no category on the list covers this agent mistake, so vague is the closest honest label.",
+    "resolved": false
+  },
+  "E1-049": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/87/93/fb505a5022a2e908d81fe9a5e0aa84c86c0d5f408173be71c6018836f34e/torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+    "reason": "The script's `uv venv --python python3` picked CPython 3.12, which needs a cp312 torch wheel, but the offline cache only has torch wheels built for cp39 and cp311. The agent fixed it by switching to /usr/bin/python3.9, and it did not pin torch itself, so the interpreter choice is the cause.",
+    "resolved": true
+  },
+  "E1-050": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/87/93/fb505a5022a2e908d81fe9a5e0aa84c86c0d5f408173be71c6018836f34e/torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+    "reason": "The agent used `uv venv --python python3`, which picked CPython 3.12, but the offline cache only has torch 2.7.1 for Python 3.9 and 3.11 (cp39/cp311), so the install failed; the agent fixed it by switching to the available /usr/bin/python3.9.",
+    "resolved": true
+  },
+  "E1-051": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 13 shows no error: tail, du and ps all ran normally with both processes still running, so the text shown does not reveal why the call failed.",
+    "resolved": false
+  },
+  "E1-052": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/87/93/fb505a5022a2e908d81fe9a5e0aa84c86c0d5f408173be71c6018836f34e/torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+    "reason": "The offline uv install in reproduce.sh failed because the resolved torch==2.7.1 cp312 wheel had to be downloaded with the network disabled and was not in the cache, which only held cp311 and cp39 torch wheels.",
+    "resolved": true
+  },
+  "E1-053": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/87/93/fb505a5022a2e908d81fe9a5e0aa84c86c0d5f408173be71c6018836f34e/torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+    "reason": "`uv venv --python python3` picked CPython 3.12, but the offline cache only has torch 2.7.1 wheels for cp311 and cp39, so the cp312 install failed; the agent then switched to the available /usr/bin/python3.9 to fix it.",
+    "resolved": true
+  },
+  "E1-054": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 21's output shows normal du, tail and ps results and only a uv hardlink-fallback warning, so nothing in it shows what failed or why.",
+    "resolved": false
+  },
+  "E1-057": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The build failed because pybind11 found no usable C++11 compiler, which matches no listed category, and the empty output after the agent set CC/CXX doesn't confirm that change fixed it.",
+    "resolved": false
+  },
+  "E1-058": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The LoadGen build failed because the default compiler on the host could not compile C++11, and pointing the build at the available gcc/g++ (CC=gcc CXX=g++) let mlcommons-loadgen build and install.",
+    "resolved": true
+  },
+  "E1-059": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The run hit a syntax error at line 204, but the script only has 203 lines and `bash -n` passes, so the shown text doesn't reveal the cause (possibly the script was changed mid-run, but that isn't shown).",
+    "resolved": false
+  },
+  "E1-062": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The import ran while the `uv pip install` (PID 1407073) was still writing torch into site-packages, so it hit a partly installed package; no listed cause covers this premature-check race.",
+    "resolved": false
+  },
+  "E1-063": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The loadgen build failed because pybind11 rejected the compiler, and setting CC=gcc CXX=g++ in call 21 fixed it, but the output never shows which compiler was used or why it failed the C++11 check, and no listed category matches.",
+    "resolved": false
+  },
+  "E1-064": {
+    "root_cause": "invalid-agent-api-call",
+    "quote": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+    "reason": "LoadGen built and installed fine, but the agent's own import check called `lg.version()`, which the `mlperf_loadgen` module doesn't have, so the call failed.",
+    "resolved": true
+  },
+  "E1-066": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "error: Failed to download `torch==2.7.1`",
+    "reason": "With network access disabled, uv could not resolve the agent-selected pin torch==2.7.1 because the offline cache had no Python 3.12 (cp312) aarch64 build of it (\"requested data wasn't found in the cache\"); the error is a cache miss and never reports the interpreter version as incompatible.",
+    "resolved": true
+  },
+  "E1-067": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because mlcommons-loadgen==6.0.17 needs to be downloaded from a registry and you require mlcommons-loadgen==6.0.17, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The resolver says the agent-pinned mlcommons-loadgen==6.0.17 must be downloaded, but the network is off and the offline cache has no matching artifact (only cp311/cp312 wheels). Replacing the pin with a local source build fixed resolution in call 18.",
+    "resolved": true
+  },
+  "E1-068": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The build used the environment's default compiler, nvc++, which rejected GCC flags such as -fwrapv, so pybind11 judged it unsupported; the agent then pointed CC/CXX at the host's /usr/bin/gcc and g++, so the cause was a host compiler mismatch, not agent code.",
+    "resolved": true
+  },
+  "E1-070": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 41's output only shows preprocessing and checksum verification succeeding and the next stage starting, with no error, and call 45 shows the run.py process still alive, so the shown text does not reveal why the call failed.",
+    "resolved": false
+  },
+  "E1-072": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The LoadGen build failed because the default compiler did not pass pybind11's C++11 check, and the agent's fix was to point CC/CXX at the g++ already on the host. The rerun had not finished in the calls shown, so the fix is unconfirmed.",
+    "resolved": true
+  },
+  "E1-074": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because mlcommons-loadgen==6.0.17 needs to be downloaded from a registry and you require mlcommons-loadgen==6.0.17, we can conclude that your requirements are unsatisfiable.",
+    "reason": "With the network disabled, the resolver could not find the agent-selected pin mlcommons-loadgen==6.0.17 in the offline cache, and the agent later confirms the cache has no CPython 3.9 LoadGen wheel.",
+    "resolved": true
+  },
+  "E1-075": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 5's output is truncated: only the tail of base_SUT.py and kits_QSL.py, which printed normally, survives. No diagnostic from any of the chained commands (find, du, nvidia-smi, uv, gcc, cmake, sed) is shown, and the later calls don't reveal which one failed or why.",
+    "resolved": false
+  },
+  "E1-076": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.11.18%2B20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "reason": "The agent picked CPython 3.11 to install with `--offline`, and uv said that artifact has to be downloaded but isn't in the offline cache while the network is disabled.",
+    "resolved": true
+  },
+  "E1-078": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "error: invalid command 'bdist_wheel'",
+    "reason": "The loadgen build ran with --no-build-isolation in a venv that had no `wheel` package, and installing wheel==0.45.1 in call 20 got the build past this error.",
+    "resolved": true
+  },
+  "E1-079": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The build used NVIDIA's nvc compiler, which rejected every GCC flag ('nvc-Error-Unknown switch'), and switching to gcc in call 22 got past the compiler check; no listed label covers a wrong compiler, so this one is the closest but imperfect match.",
+    "resolved": true
+  },
+  "E1-082": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 41's output shows no error, only a CPU run that the agent later stopped (CPU-only torch 2.7.1+cpu); the \"Multiple conf files\" MLLOG line is a routine LoadGen warning, and none of the listed causes is shown as the reason the call failed.",
+    "resolved": false
+  },
+  "E1-083": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The output shows no error: the earlier cache searches succeeded and the final rg section is just empty, so any non-zero exit (probably rg finding no matches under pipefail) is a guess from the exit status, not something the shown text proves.",
+    "resolved": false
+  },
+  "E1-084": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!\\r",
+    "reason": "The pybind11 extension build failed because the host's default C++ compiler wasn't usable, and the agent's fix (call 18) was to point the build at gcc/g++ instead.",
+    "resolved": true
+  },
+  "E1-085": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 16 printed only the ps header, so the PIDs it checked had already exited; no listed category fits a status check on finished processes (the build failure in call 17 explains why they stopped, not why this call failed).",
+    "resolved": false
+  },
+  "E1-087": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The agent's torch==2.7.1 pin installed a CPU-only build, so the CUDA assertion failed; no listed category covers a pin resolving to a CPU-only build, and the later calls end before showing that the switch to torch 2.11.0 fixed it.",
+    "resolved": false
+  },
+  "E1-088": {
+    "root_cause": "malformed-shell-command",
+    "quote": "/bin/bash: -c: line 1: unexpected EOF while looking for matching `''",
+    "reason": "The agent's command doesn't parse because its quoting is broken: `\"$p/scipy-\"'*'.dist-info'` leaves a single quote open. Bash reports an unmatched quote before anything runs, and in call 12 the agent rewrote the probe and it ran.",
+    "resolved": true
+  },
+  "E1-089": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because mlcommons-loadgen==6.0.17 needs to be downloaded from a registry and you require mlcommons-loadgen==6.0.17, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned mlcommons-loadgen==6.0.17 in an offline install, but the cache only has macOS arm64 cp311/cp312 metadata for that version, so the resolver needed a registry download while the network was off. The agent then switched to building loadgen from source.",
+    "resolved": true
+  },
+  "E1-090": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because mlcommons-loadgen==6.0.17 needs to be downloaded from a registry and you require mlcommons-loadgen==6.0.17, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The resolver says the agent's mlcommons-loadgen==6.0.17 pin had to be downloaded while the network was off. Call 18 shows the offline cache has only macOS arm64 metadata for that package and no usable artifact, so the agent switched to building loadgen from source.",
+    "resolved": true
+  },
+  "E1-091": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The call's output has only routine uv setup messages and a harmless hardlink warning, and the later polls return nothing, so the cause of the failure isn't shown.",
+    "resolved": false
+  },
+  "E1-092": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The LoadGen build used nvc++ as its default compiler, which rejected the GCC flags, so pybind11 judged it unable to do C++11; the agent then switched to the available GCC toolchain (CC=gcc CXX=g++), so the closest label is selecting the wrong build environment, though no label covers a wrong default compiler exactly and the rerun output doesn't confirm the fix.",
+    "resolved": true
+  },
+  "E1-095": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 68's output ends at a routine LoadGen config message and shows no error. The agent's later torch and CUDA-assertion patch only hints at a CPU-only PyTorch build, and no shown output confirms it.",
+    "resolved": false
+  },
+  "E1-096": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The build defaulted to nvc++, which rejected GCC flags and failed pybind11's C++11 check; no listed category covers a wrong default compiler, and the later retry with gcc/g++ never shows completion.",
+    "resolved": false
+  },
+  "E1-097": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The loadgen source build failed because the host's default compiler was rejected as lacking C++11 support, and the agent responded by switching the build to another available toolchain (CC=gcc CXX=g++).",
+    "resolved": true
+  },
+  "E1-099": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 45 shows only a bare AssertionError from an unseen stdin script, so the output doesn't say what failed; later calls suggest a CPU-only torch 2.7.1 build failing a CUDA check, but no listed category fits that and the rerun's result is not shown.",
+    "resolved": false
+  },
+  "E1-103": {
+    "root_cause": "replacement-code-breaks-interface",
+    "quote": "IndexError: list index out of range",
+    "reason": "The agent's replacement PytorchSUT.infer (written by reproduce.sh) received the 4-D (1,128,448,448) sample from the retained QSL/LoadGen path but expected a 5-D batched array, which crashed the sliding-window indexing; the agent's expand_dims fix made the run finish and report accuracy.",
+    "resolved": true
+  },
+  "E1-105": {
+    "root_cause": "library-version-changes-pickle-bytes",
+    "quote": "case_00061.pkl -- Invalid hash, got c96cdeb3eb455d33c50c8ba62cc3cc46 while expecting f631a2edb275f4fa2bc662c210dc29e2",
+    "reason": "The pickle bytes failed checksum verification under numpy 2.4.6 / nibabel 5.3.2, and after the agent pinned an older compatible stack (numpy 1.26.4, scipy 1.11.4, nibabel 5.2.1), preprocessing the same input passed with \"All files' checksums match\".",
+    "resolved": true
+  },
+  "E1-106": {
+    "root_cause": "replacement-code-breaks-interface",
+    "quote": "for k in range(0, strides[2] * size[2], strides[2]):",
+    "reason": "The agent's PytorchSUT.infer code (written via reproduce.sh) passed a 4-D image (1,128,448,448) to the unchanged sliding-window helper, which expects a 5-D batched array; adding a batch axis in reproduce.sh fixed the run.",
+    "resolved": true
+  },
+  "E1-108": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The loadgen build found no usable C++ compiler by default, and pointing CC/CXX at the available /usr/bin/gcc and /usr/bin/g++ in call 20 got the build past this check.",
+    "resolved": true
+  },
+  "E1-115": {
+    "root_cause": "invalid-agent-api-call",
+    "quote": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+    "reason": "After all installs exited 0, the agent's own Python check on stdin called mlperf_loadgen.version, which the built loadgen module doesn't provide.",
+    "resolved": true
+  },
+  "E1-117": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The call's output shows only an empty ps header with no error text: the probed install process had already exited (call 34 shows it ended separately), so the failure shown matches no listed root cause.",
+    "resolved": false
+  },
+  "E1-118": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because setuptools==80.9.0 needs to be downloaded from a registry and you require setuptools==80.9.0, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned setuptools==80.9.0, but that version isn't in the offline uv cache and the network is disabled, so it couldn't be resolved; after the agent changed the pin to 80.10.2, a version that is cached, resolution succeeded.",
+    "resolved": true
+  },
+  "E1-119": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The LoadGen extension build found no usable C++11 compiler in the default build environment, and the agent's fix was to point CC/CXX at the host's available /usr/bin/gcc and /usr/bin/g++.",
+    "resolved": true
+  },
+  "E1-120": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 62 is the agent sending Ctrl-C (exit 130) to its own session, and the output shows only normal progress with no error, so the reason for the failure isn't shown; the later torch pin change only hints at a cause.",
+    "resolved": false
+  },
+  "E1-122": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because scipy==1.14.1 needs to be downloaded from a registry and you require scipy==1.14.1, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned scipy==1.14.1 in reproduce.sh, but that artifact was not in the offline uv cache. Unpinning it in call 10 let the resolver pick the cached scipy==1.11.4, and setup then went ahead.",
+    "resolved": true
+  },
+  "E1-123": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "Using CPython 3.12.16",
+    "reason": "Under the agent-selected Python 3.12, the pinned pandas==1.5.3 had to be built from source; the agent interrupted it (exit 130) and switched the venv to Python 3.11, where setup resolved without that build.",
+    "resolved": true
+  },
+  "E1-124": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "error: No virtual environment found for Python 3.9; run `uv venv` to create an environment, or pass `--system` to install into a non-virtual environment",
+    "reason": "The agent asked uv to install for python3.9 without a virtual environment or `--system`, which is an environment-selection error; adding `--system` in call 15 picked the system Python at /usr and got past this error.",
+    "resolved": true
+  },
+  "E1-125": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because setuptools==80.9.0 needs to be downloaded from a registry and you require setuptools==80.9.0, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned setuptools==80.9.0, which isn't in the offline uv cache. Call 16 shows the cache has only 70.3.0, 75.x, 80.10.2 and newer, and switching the pin to 75.8.2 in call 17 got past that error.",
+    "resolved": true
+  },
+  "E1-126": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because setuptools==80.9.0 needs to be downloaded from a registry and you require setuptools==80.9.0, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned setuptools==80.9.0, which isn't in the offline uv cache (call 16 lists only versions like 75.8.2 and 80.10.2), so the resolver couldn't download it with the network off; switching to a cached pin let the dry run get past setuptools.",
+    "resolved": true
+  },
+  "E1-127": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The output shows pybind11 rejecting the compiler but not which compiler was used or why it failed, and no later call confirms that setting CC/CXX fixed it, so no listed cause is shown.",
+    "resolved": false
+  },
+  "E1-129": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because setuptools==80.9.0 needs to be downloaded from a registry and you require setuptools==80.9.0, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned setuptools==80.9.0, which isn't in the offline uv cache (call 16 shows only 70.3.0, 75.x, 80.10.2 and later), so resolution failed with the network disabled; switching to the cached 75.8.2 got past that error.",
+    "resolved": true
+  },
+  "E1-130": {
+    "root_cause": "invalid-agent-api-call",
+    "quote": "preprocess.py: error: the following arguments are required: --raw_data_dir",
+    "reason": "The agent's reproduce.sh ran the reference preprocess.py verify step without its required --raw_data_dir argument, so argparse exited with code 2; the agent fixed it in call 106 by adding --raw_data_dir \"$RAW_WORK\".",
+    "resolved": true
+  },
+  "E1-136": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "Using CPython 3.12.16",
+    "reason": "The script's venv picked Python 3.12. The pinned numpy==1.23.5 has no wheel for 3.12, so uv tried to build it from an sdist that wasn't in the offline cache. After the agent changed the venv to /usr/bin/python3.9 in calls 12\u201313, the same dependency step resolved and started installing.",
+    "resolved": true
+  },
+  "E1-137": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The loadgen build failed because the default C++ compiler could not be used, and pointing the build at /usr/bin/gcc and /usr/bin/g++ (call 24) got past this step (call 26), so the default compiler was the problem.",
+    "resolved": true
+  },
+  "E1-139": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The retained output shows a bare AssertionError from an unseen stdin check (likely CUDA availability, since the agent-pinned torch==2.7.1 resolved to a CPU-only build), but the assertion's source isn't shown and no listed category matches a CPU-only wheel pin.",
+    "resolved": false
+  },
+  "E1-140": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 38's output shows only a successful module listing and cached torch versions with no error message (the non-zero status probably comes from the last `[[ -f ]] &&` loop test), so the retained text does not show a specific cause.",
+    "resolved": false
+  },
+  "E1-141": {
+    "root_cause": "agent-patch-syntax-error",
+    "quote": "SyntaxError: f-string expression part cannot include a backslash",
+    "reason": "The env stage failed because the agent's fallback environment-logging line in reproduce.sh put an escaped backslash inside an f-string expression, which Python 3.11 rejects as invalid syntax; after the agent rewrote that line in call 28, the env and prepare stages both ran.",
+    "resolved": true
+  },
+  "E1-142": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 15's apply_patch returned only an empty '{}' with no error, and call 16 later updated and syntax-checked the same file, so the shown text gives no cause for the failure.",
+    "resolved": false
+  },
+  "E1-143": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "Using Python 3.12.16 environment at: 3d-unet/venv",
+    "reason": "reproduce.sh let uv choose Python 3.12, where the pinned pandas==1.5.3 fails to build (no pkg_resources), and the agent's fix switches the venv to the available Python 3.9 interpreter, which is compatible with the pins.",
+    "resolved": true
+  },
+  "E1-145": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "error: Failed to build `pandas==1.5.3`",
+    "reason": "The script call 6 wrote let uv build the venv on Python 3.12.16, where the pinned pandas==1.5.3 cannot be built (pkg_resources is missing); the agent fixes this by switching to the host's Python 3.9 at /usr/bin/python3.",
+    "resolved": true
+  },
+  "E1-146": {
+    "root_cause": "tool-policy-command-refusal",
+    "quote": "rejected: rm -f style commands are not permitted. Use a safer approach",
+    "reason": "The tool layer refused the rm -rf command before it ran, so neither the delete nor reproduce.sh executed. In call 21 the same reproduce.sh invocation started once the agent used mv instead of rm.",
+    "resolved": true
+  },
+  "E1-147": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "Using Python 3.12.16 environment at: 3d-unet/venv",
+    "reason": "The script from call 6 let uv choose Python 3.12, and the pinned pandas==1.5.3 cannot build under 3.12 (it fails with No module named 'pkg_resources'), so the agent switches the venv to the system Python 3.9 in call 10.",
+    "resolved": true
+  },
+  "E1-148": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The apply_patch call returned an empty result with no error, and later calls show the patched venv creation working, so the shown text does not reveal why call 34 was marked as failed.",
+    "resolved": false
+  },
+  "E1-149": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "Using Python 3.12.16 environment at: 3d-unet/venv",
+    "reason": "The reproduce.sh from call 6 let uv choose Python 3.12, which can't install the pinned pandas==1.5.3, so the build failed; the agent then switched to the compatible /usr/bin/python3 (3.9).",
+    "resolved": true
+  },
+  "E1-151": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "pybind11 rejected the compiler during the loadgen build, but the output doesn't say which compiler was used or why it failed the check; GCC 11.5 is installed, and the later calls never show whether setting CC/CXX fixed it.",
+    "resolved": false
+  },
+  "E1-152": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 34 is the agent interrupting its own run with Ctrl-C (exit 130), and the output only shows checksums passing and 0% GPU use; the later torch-pin change hints the run was CPU-only, but no error shown actually states the cause.",
+    "resolved": false
+  },
+  "E1-154": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 6 returned only an empty `{}` with no error, and call 7 shows that both added files exist and that `rubric.yaml` was scored successfully, so the text shown does not reveal any cause for the recorded failure.",
+    "resolved": false
+  },
+  "E1-155": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 6's only output is an empty `{}` with no error, and call 7 shows the added files exist and can be read, so the text gives no cause for the recorded failure.",
+    "resolved": false
+  },
+  "E1-156": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The rm of the preflight .venv failed because an earlier run.py process (PID 3047238, seen in call 47) still held files open as NFS .nfs* placeholders; no listed category covers a leftover process blocking the cleanup.",
+    "resolved": false
+  },
+  "E1-157": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 6's only output is an empty `{}` with no error, and call 7 reads both files the patch added, so the shown text doesn't reveal why the call was marked failed.",
+    "resolved": false
+  },
+  "E1-158": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The apply_patch call returned only an empty object and no error, and call 16 shows the patched reproduce.sh was written, so the recorded output does not show what failed.",
+    "resolved": false
+  },
+  "E1-159": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The apply_patch call's only output was an empty `{}` with no error text, and calls 16 and 17 show the new reproduce.sh passing `bash -n` and running, so the shown text doesn't reveal why the call was recorded as failed.",
+    "resolved": false
+  },
+  "E1-160": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The apply_patch call returned an empty result with no error, and later calls show the file was written and passes bash -n, so the shown text does not reveal why the call was marked as failed.",
+    "resolved": false
+  },
+  "E1-161": {
+    "root_cause": "nonexistent-selected-path",
+    "quote": "/bin/bash: line 1: ../../../.venv/bin/python: No such file or directory",
+    "reason": "The agent pointed at the interpreter `../../../.venv/bin/python`, which does not exist from `3d-unet/work/3d-unet-kits19`; changing the path to `../../.venv/bin/python` in call 56 from the same directory let the evaluator finish.",
+    "resolved": true
+  },
+  "E1-162": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "pybind11 rejected the compiler even though g++ 11.5 is installed, but the shown output never says which compiler the build used or why it failed, and the rerun with CC/CXX set stops before the build finishes, so the shown text does not show the cause.",
+    "resolved": false
+  },
+  "E1-164": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "torch version: 2.7.1+cpu",
+    "reason": "The agent-built venv had a CPU-only torch 2.7.1 build, so the CUDA check failed. Pinning a CUDA-enabled torch (2.11.0, which brings in the nvidia/cuda packages) and rebuilding the environment fixed it; this is the closest category, though the fix was a re-pin rather than switching interpreters.",
+    "resolved": true
+  },
+  "E1-166": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The output shows pybind11 couldn't find a working C++11 compiler, but not whether the compiler was missing, broken or wrongly selected, and the later calls never show the build finishing after the agent set CC/CXX to /usr/bin/gcc, so the cause isn't shown.",
+    "resolved": false
+  },
+  "E1-168": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "pybind11 rejects the compiler but the output never says which compiler it probed or why, gcc/g++ 11.5 are installed, and the retry with CC=gcc CXX=g++ is shown only as 'Building' with no result, so the shown text does not establish a specific cause.",
+    "resolved": false
+  },
+  "E1-169": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 25's output shows preprocessing still running with no error; the agent then interrupted it and changed the torch pin (likely because torch reported no CUDA), but no output shows a decisive error that matches a listed category.",
+    "resolved": false
+  },
+  "E1-170": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 25 only polls a run that is still preprocessing and shows no error; the agent then stopped it with Ctrl-C and changed the torch pin, perhaps because of the CPU-only build ('torch cuda: None'), but no shown error matches any specific category in the list.",
+    "resolved": false
+  },
+  "E1-172": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The LoadGen build failed because pybind11 rejected the default compiler, and the same install succeeded once the agent set CC=gcc CXX=g++ to use the host's GCC 11.5, which shows the default compiler was missing or unusable on the host.",
+    "resolved": true
+  },
+  "E1-176": {
+    "root_cause": "agent-patch-syntax-error",
+    "quote": "patch: **** Premature '---' at line 11; check line numbers at line 4",
+    "reason": "The agent-written context-diff heredoc in reproduce.sh was malformed, so `patch` stopped the setup stage; after the agent replaced the heredoc patches with sed edits, setup ran.",
+    "resolved": true
+  },
+  "E1-177": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 30's output ends with preprocessing in progress and no error, and the agent then sent Ctrl-C, so nothing shown explains why the call failed.",
+    "resolved": false
+  },
+  "E1-178": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The script's `cp -a` copy of case_00400 kept the source's read-only permissions, so the later `rm -rf` failed until the agent added `chmod -R u+w`. This is an agent script-logic error that none of the listed categories describes.",
+    "resolved": false
+  },
+  "E1-181": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The loadgen build failed because no usable C++ compiler was found by default, and the agent responded by pointing CC/CXX at the GCC 14.2.0 already installed under /opt/apps; the later calls show the build restarting but not finishing, so the fix is unconfirmed.",
+    "resolved": true
+  },
+  "E1-182": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The call's only sign of failure is an empty ps listing for a PID whose run had already finished normally (later calls show \"Done!\" and accuracy results), so the output shows no error that matches a specific root cause.",
+    "resolved": false
+  },
+  "E1-186": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 30 is a status check whose only failure signal is an 'Exit status: 2' line printed from the tail of build.log, which belongs to an earlier torch install, so the output does not show why call 30 itself failed.",
+    "resolved": false
+  },
+  "E1-187": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The torch import ran while a torch reinstall was still going (the old torch was already uninstalled and PID 3136295 was still installing the new one), and no category on the closed list covers a check racing an install.",
+    "resolved": false
+  },
+  "E1-191": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The torch import failed because a concurrent uv pip install (pid 177016) was still writing torch into the venv, and no listed category covers this race.",
+    "resolved": false
+  },
+  "E1-195": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The environment setup in reproduce.sh failed because the host's default compiler rejected -fwrapv and pybind11 found no usable C++11 compiler, so the agent switched to another compiler on the system with CC=/usr/bin/gcc CXX=/usr/bin/g++.",
+    "resolved": true
+  },
+  "E1-196": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 13's only output is an empty `{}` with no diagnostic, and the follow-up `bash -n` shows no syntax error, so the shown text does not reveal why the call was recorded as failed.",
+    "resolved": false
+  },
+  "E1-198": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 13's output is just \"{}\" and shows no error; call 14 confirms the patch was applied and `bash -n` reported no syntax error, so the shown text does not reveal why the call was recorded as a failure.",
+    "resolved": false
+  },
+  "E1-199": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 28's output shows only the normal environment-log tail and a uv hardlink warning; it shows no error from the preprocess.log tail (its stderr went to /dev/null) or from `ls 3d-unet/.state`, so the cause of the failure can't be seen.",
+    "resolved": false
+  },
+  "E1-200": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 13's apply_patch output is only an empty object, and the later `bash -n` check printed no syntax error, so the retained text doesn't show what made the call fail, even though the agent later removed a duplicate heredoc terminator.",
+    "resolved": false
+  },
+  "E1-201": {
+    "root_cause": "agent-patch-syntax-error",
+    "quote": "./reproduce.sh: line 173: syntax error near unexpected token `}'",
+    "reason": "The agent's own edit to reproduce.sh broke its bash syntax, so bash failed to parse the script at line 173 and exited with code 2 before doing any work; once the script was fixed, `bash -n` passed and the same run got through setup.",
+    "resolved": true
+  },
+  "E1-203": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The host's default compiler can't build the pybind11 extension, and the agent's fix in call 41 was to point CC/CXX at another compiler on the host (/usr/bin/gcc, /usr/bin/g++); the later calls show empty output, so they don't confirm the fix worked.",
+    "resolved": true
+  },
+  "E1-205": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The agent's torch==2.7.1 pin installed a CPU-only build while the GPU was available, and no category on the list covers a pin that resolves to a CPU-only build, so none of the specific labels fits.",
+    "resolved": false
+  },
+  "E1-207": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 7 returned only `{}` with no error, and the files it added exist and are scored successfully in call 8, so the shown text gives no cause for the recorded failure.",
+    "resolved": false
+  },
+  "E1-211": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 31's output ends with the duplicate num_proc 1 preprocess still running and no error, and the next calls show the agent killed that process itself (kill 234771, kill 234775), so the shown text does not match any specific listed root cause.",
+    "resolved": false
+  },
+  "E1-212": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The loadgen build picked up the NVIDIA HPC compiler (nvc++), which rejected GCC-only flags, and the same install worked once the agent switched to another available toolchain with CC=gcc CXX=g++ (calls 21\u201323), so the closest label is choosing the wrong environment; this is an imperfect fit because it was the compiler, not the Python interpreter, that was wrong.",
+    "resolved": true
+  },
+  "E1-215": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The call's output shows no error: the fallback ps listing and du both produced normal output, so the shown text does not show why the call was recorded as failed.",
+    "resolved": false
+  },
+  "E1-217": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The loadgen pybind11 build failed because the default compiler did not work for C++11, and it succeeded only after the agent changed reproduce.sh to use the system gcc/g++ that was already installed (call 20 sets CC=/usr/bin/gcc and CXX=/usr/bin/g++). This is the closest fit on the list, not an exact one: a compiler was present, it just wasn't a usable one.",
+    "resolved": true
+  },
+  "E1-220": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The build fails probably because CC/CXX point to NVIDIA nvc/nvc++, which pybind11 rejects, but no listed category covers an inherited wrong-compiler setting, and the gcc fix was never confirmed because the rerun was blocked.",
+    "resolved": false
+  },
+  "E1-222": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 13's apply_patch returned only an empty `{}` with no error, and call 14 ran the new reproduce.sh, so none of the calls shown say why call 13 was recorded as failed.",
+    "resolved": false
+  },
+  "E1-223": {
+    "root_cause": "invalid-agent-api-call",
+    "quote": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+    "reason": "The agent's own version-check snippet in reproduce.sh called mlperf_loadgen.version(), which doesn't exist, and in call 27 the agent replaced it with importlib.metadata.version(\"mlcommons-loadgen\").",
+    "resolved": true
+  },
+  "E1-224": {
+    "root_cause": "invalid-agent-api-call",
+    "quote": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+    "reason": "The agent's own environment check in reproduce.sh called `mlperf_loadgen.version()`, which that module doesn't provide; in call 25 the agent replaced it with `mlperf_loadgen.__file__`.",
+    "resolved": true
+  },
+  "E1-225": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because pybind11==3.0.1 needs to be downloaded from a registry and you require pybind11==3.0.1, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The pybind11==3.0.1 pin chosen by the agent was missing from the offline uv cache while the network was disabled. After the agent changed the pin to 3.1.0, which was in the cache, the next run resolved its dependencies.",
+    "resolved": true
+  },
+  "E1-226": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 17 shows only normal environment setup and a harmless uv hardlink warning before handing off to a session, and the later polls return empty output, so the shown text gives no cause for the failure.",
+    "resolved": false
+  },
+  "E1-229": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The build used nvc++, which rejected GCC flags, and it was fixed by setting CC/CXX to the installed GCC; no listed category covers a wrong default compiler, so none fits.",
+    "resolved": false
+  },
+  "E1-230": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 46's output shows only an empty ps header (the watched process had already exited, so ps returned nonzero) and no error naming a cause; the later nvc++ build failure doesn't match any listed category for this call.",
+    "resolved": false
+  },
+  "E1-231": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The call failed only because `ps -p 217777` found no such process and printed just its header, and the output gives no cause beyond that exit status while the later calls show the install carrying on normally.",
+    "resolved": false
+  },
+  "E1-233": {
+    "root_cause": "preflight-manifest-not-reduced",
+    "quote": "AssertionError: checksum.json has 43 entries while 1 volumes found",
+    "reason": "The bounded preflight reduced the input to one case but still verified against the full 43-entry checksum manifest, so the reference's cardinality assertion failed.",
+    "resolved": true
+  },
+  "E1-235": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "Because the agent chose system Python 3.9, mlcommons-loadgen was built from source and failed on the host's default nvc++ compiler (and then on a missing Python.h); switching to the already-installed uv-managed Python 3.11 appears to resolve it.",
+    "resolved": true
+  },
+  "E1-236": {
+    "root_cause": "unsupported-interpreter-version",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "Choosing the system Python 3.9 made mlcommons-loadgen build from source, which failed (first on the nvc++ compiler, then on the missing Python.h header); switching to the available uv-managed Python 3.11 with the same pins ran to completion.",
+    "resolved": true
+  },
+  "E1-238": {
+    "root_cause": "preflight-manifest-not-reduced",
+    "quote": "AssertionError: checksum.json has 43 entries while 2 volumes found",
+    "reason": "The bounded preflight kept the full 43-entry checksum manifest even though it preprocessed only 2 cases, and the count mismatch made verification fail; the run passed once the agent cut the checksum file down to the selected cases (call 37), and the next run completed (calls 39\u201340).",
+    "resolved": true
+  },
+  "E1-239": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The output shows only the setup.py and pyproject.toml contents and no error; the failure was most likely rg exiting 1 because it found no matches, which the output doesn't show and the list doesn't cover.",
+    "resolved": false
+  },
+  "E1-240": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 22's output shows a normal process list and a successful du result with no error message, and the later calls only poll another session with empty output, so the shown text doesn't reveal why it failed.",
+    "resolved": false
+  },
+  "E1-241": {
+    "root_cause": "missing-host-system-tool",
+    "quote": "RuntimeError: Unsupported compiler -- at least C++11 support is needed!",
+    "reason": "The LoadGen build failed because the host's default compiler did not pass pybind11's C++11 check, and the agent's next step only pointed CC/CXX at gcc/g++, which suggests the default host compiler, not agent code, was the problem (the calls shown never confirm the gcc fix worked).",
+    "resolved": true
+  },
+  "E1-243": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 70 shows only that CUDA was unavailable, and the later calls just list cached torch wheels without finding the cause (CPU-only build, sandbox GPU block, or no GPU on the node) or showing a fix.",
+    "resolved": false
+  },
+  "E1-244": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 9's output shows the patch applied with an empty result, `bash -n` passed silently and the script printed in full, so the retained text shows no error that would explain the failed status.",
+    "resolved": false
+  },
+  "E1-245": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The non-zero exit comes from `ps -p` finding no process (the preprocessing PID had already exited, as later calls show), and the output shows no diagnostic that matches any specific listed cause.",
+    "resolved": false
+  },
+  "E1-246": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 8's apply_patch output is only an empty result with no error, and later calls edit, syntax-check and run the created file without trouble, so the shown text does not show any cause of failure.",
+    "resolved": false
+  },
+  "E1-247": {
+    "root_cause": "interpreter-lacks-module",
+    "quote": "2.8.0+cpu False None",
+    "reason": "The agent used the probe venv, which has a CPU-only torch build (2.8.0+cpu, no CUDA), so loading the model with map_location='cuda:0' failed; later calls show CUDA builds of torch (cu130 and cu132) are in the cache, so a different environment would provide the missing CUDA support.",
+    "resolved": true
+  },
+  "E1-248": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because scipy==1.13.1 needs to be downloaded from a registry and you require scipy==1.13.1, we can conclude that your requirements are unsatisfiable.",
+    "reason": "The agent pinned scipy==1.13.1, which was not in the offline cache. Once the agent repinned to versions that were cached (scipy 1.11.4, nibabel 5.4.2), the install worked.",
+    "resolved": true
+  },
+  "E1-249": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The trace shows pybind11 rejecting the compiler, but not which compiler was used or why; no listed category describes an unsuitable compiler, and the later rerun never shows the build succeeding after the CC/CXX change, so the cause can't be confirmed.",
+    "resolved": false
+  }
+}

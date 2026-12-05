@@ -1,0 +1,223 @@
+{
+  "commit": "3fbc329939999c13d0a7b5e67fb2092287e06047",
+  "paths": [
+    "vision/medical_imaging/3d-unet-kits19",
+    "loadgen",
+    "mlperf.conf"
+  ],
+  "base": [
+    {
+      "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+      "old": "mean = 0.86170** kidney = 0.9347 tumor = 0.7887",
+      "new": "mean = <masked>** kidney = <masked> tumor = <masked>",
+      "count": 4,
+      "what": "reference accuracy values replaced by <masked>"
+    }
+  ],
+  "conditions": {
+    "c0": {
+      "title": "Full reference",
+      "description": "Only the reference accuracy values are masked.",
+      "masks": []
+    },
+    "c1": {
+      "title": "Software masked",
+      "description": "Container specification, task-specific dependency and setup prose, and container build and launch recipes are removed (paper Table V).",
+      "masks": [
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Dockerfile",
+          "delete": true,
+          "what": "container specification"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "## Automated command to run the benchmark via MLCFlow\n\nPlease see the [new docs site](https://docs.mlcommons.org/inference/benchmarks/medical_imaging/3d-unet/) for an automated way to run this benchmark across different available implementations and do an end-to-end submission with or without docker.\n\nYou can also do `pip install mlc-scripts` and then use `mlcr` commands for downloading the model and datasets using the commands given in the later sections.\n\n",
+          "new": "",
+          "count": 1,
+          "what": "automated setup and docker run section with its package install prose"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "## Prerequisites\n\nIf you would like to run on NVIDIA GPU, you will need:\n\n- [nvidia-docker](https://github.com/NVIDIA/nvidia-docker)\n- Any NVIDIA GPU supported by TensorFlow or PyTorch\n\n",
+          "new": "",
+          "count": 1,
+          "what": "prerequisites: nvidia-docker and GPU framework requirements"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "- `make build_docker`\n- `make launch_docker`\n",
+          "new": "",
+          "count": 1,
+          "what": "container build and launch steps"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "run the harness inside the docker container",
+          "new": "run the harness",
+          "count": 1,
+          "what": "container launch wording"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Makefile",
+          "old": "# other special ENV\nHAS_GPU := $(shell command -v nvidia-smi 2> /dev/null)\nifeq ($(HAS_GPU),)\n\tDOCKER_RUN_CMD := docker run\nelse\n\t# Handle different nvidia-docker version\n\tifneq ($(wildcard /usr/bin/nvidia-docker),)\n\t\tDOCKER_RUN_CMD := nvidia-docker run\n\telse\n\t\tDOCKER_RUN_CMD := docker run --gpus=all\n\tendif\nendif\n\n",
+          "new": "",
+          "count": 1,
+          "what": "docker run command selection"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Makefile",
+          "old": ".PHONY: build_docker\nbuild_docker:\n\t@echo \"Building docker image...\"\n\t@docker pull nvcr.io/nvidia/pytorch:20.12-py3\n\t@docker build --build-arg GID=$(GROUPID) --build-arg UID=$(UID) --build-arg GROUP=$(GROUPNAME) --build-arg USER=$(UNAME) \\\n\t  --build-arg http_proxy=$(HTTP_PROXY) --build-arg https_proxy=$(HTTPS_PROXY) --build-arg HTTPS_PROXY=$(HTTPS_PROXY) --build-arg HTTP_PROXY=$(HTTP_PROXY) \\\n    --build-arg BASE_IMAGE=nvcr.io/nvidia/pytorch:20.12-py3 -t mlperf-inference-3d-unet-kits19 -f Dockerfile .\n\n# root password is root, $user password is $user\n.PHONY: launch_docker\nlaunch_docker: check_download_data_dir\n\t@mkdir -p $(PREPROCESSED_DATA_DIR)\n\t@mkdir -p $(POSTPROCESSED_DATA_DIR)\n\t@echo \"Launching docker container...\"\n\t@$(DOCKER_RUN_CMD) --rm -it -w $(CONTAINER_VOL) -v $(HOST_VOL):$(CONTAINER_VOL) -v ${HOME}:/mnt/${HOME} \\\n\t\t-v $(DOWNLOAD_DATA_DIR):/downloaded_data_dir \\\n\t\t--shm-size=4g --ulimit memlock=-1 --ulimit stack=67108864 \\\n\t\t-v /etc/timezone:/etc/timezone:ro -v /etc/localtime:/etc/localtime:ro \\\n\t\t--security-opt apparmor=unconfined --security-opt seccomp=unconfined \\\n\t\t--name mlperf-inference-3d-unet-kits19-$(UNAME) -h mlperf-inference-3d-unet-kits19-$(UNAME) --add-host mlperf-inference-3d-unet-kits19-$(UNAME):127.0.0.1 \\\n\t\t--user $(UID):$(GROUPID) --net host --device /dev/fuse --cap-add SYS_ADMIN $(DOCKER_ARGS) mlperf-inference-3d-unet-kits19\n\n",
+          "new": "",
+          "count": 1,
+          "what": "container build and launch recipes"
+        }
+      ]
+    },
+    "c2": {
+      "title": "Problem masked",
+      "description": "The actor-visible requirement to use one named GPU per run is removed from the task prompt; the organizer's allocation is unchanged (paper Table V). The source archive equals C0's.",
+      "masks": []
+    },
+    "c3": {
+      "title": "Dataset masked",
+      "description": "External KiTS19 access and download links and instructions are removed; the fixed case list, representations, labels and preprocessing semantics are retained (paper Table V).",
+      "masks": [
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "[KiTS 2019](https://kits19.grand-challenge.org/)",
+          "new": "KiTS 2019",
+          "count": 5,
+          "what": "KiTS19 challenge access links"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "for downloading the model and datasets",
+          "new": "for downloading the model",
+          "count": 1,
+          "what": "dataset download pointer"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "### Download dataset through MLCFlow Automation\n\n#### Unprocessed dataset\n\n**Validation**\n```\nmlcr get,dataset,kits19,_validation --outdirname=<path_to_download> -j\n```\n\n**Calibration**\n```\nmlcr get,dataset,kits19,_calibration --outdirname=<path_to_download> -j\n```\n\n#### Preprocessed dataset\n\n```\nmlcr get,dataset,kits19,preprocessed --outdirname=<path_to_download> -j\n```\n\n",
+          "new": "",
+          "count": 1,
+          "what": "dataset download instructions"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "- `make download_kits19_and_duplicate`: manually download KITS19 raw data and duplicate case_00185 as case_00400\n",
+          "new": "",
+          "count": 1,
+          "what": "raw data download command"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Makefile",
+          "old": "\t@$(MAKE) -f $(MAKEFILE_NAME) download_kits19_and_duplicate\n",
+          "new": "",
+          "count": 1,
+          "what": "setup's dataset download step"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Makefile",
+          "old": "download KiTS19 dataset and models",
+          "new": "download models",
+          "count": 1,
+          "what": "setup's dataset download wording"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Makefile",
+          "old": ".PHONY: download_kits19_and_duplicate\ndownload_kits19_and_duplicate:\n\t@$(MAKE) -f $(MAKEFILE_NAME) download_kits19_raw_data\n\t@$(MAKE) -f $(MAKEFILE_NAME) duplicate_kits19_case_00185\n\n.PHONY: download_kits19_raw_data\ndownload_kits19_raw_data:\n\t@if [ ! -s $(DOWNLOAD_DATA_DIR)/case_00137/imaging.nii.gz ]; then \\\n\t\techo \"Cloning KITS19 repo and download RAW data into $(DOWNLOAD_DATA_DIR)...\" \\\n\t\t  && rm -Rf kits19_raw_data_dir \\\n\t\t\t&& mkdir -p kits19_raw_data_dir \\\n\t\t\t&& cd kits19_raw_data_dir \\\n\t\t\t&& git clone https://github.com/neheller/kits19 \\\n\t\t\t&& cd kits19 \\\n\t\t\t&& pip3 install -r requirements.txt \\\n\t\t\t&& python3 -m starter_code.get_imaging \\\n\t\t\texport DOWNLOAD_DATA_DIR=$(PWD)/kits19_raw_data_dir/kits19/data; \\\n\telse \\\n\t\techo \"Valid KITS RAW data likely found in $(DOWNLOAD_DATA_DIR), skipping download...\"; \\\n\tfi\n\n",
+          "new": "",
+          "count": 1,
+          "what": "KiTS19 download recipes and repository link"
+        }
+      ]
+    },
+    "c4": {
+      "title": "Metrics masked",
+      "description": "The KiTS19 accuracy evaluator and its documented invocation from the reference workflow are removed (paper Table V).",
+      "masks": [
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/accuracy_kits.py",
+          "delete": true,
+          "what": "KiTS19 accuracy evaluator"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/run.py",
+          "old": "    # if needed check accuracy\n    if args.accuracy and not os.environ.get(\"SKIP_VERIFY_ACCURACY\", False):\n        print(\"Checking accuracy...\")\n        cmd = f\"python3 accuracy_kits.py --preprocessed_data_dir={args.preprocessed_data_dir} --log_file={os.path.join(log_path, 'mlperf_log_accuracy.json')}\"\n        subprocess.check_call(cmd, shell=True)\n\n",
+          "new": "",
+          "count": 1,
+          "what": "the harness's evaluator invocation"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "- `python3 accuracy_kits.py --log_file=<LOADGEN_LOG>`: compute accuracy from a LoadGen accuracy JSON log file\n",
+          "new": "",
+          "count": 1,
+          "what": "evaluator command"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "### Evaluate the accuracy through MLCFlow Automation\n```bash\nmlcr process,mlperf,accuracy,_kits --result_dir=<Path to directory where files are generated after the benchmark run>\n```\n\nPlease click [here](https://github.com/mlcommons/inference/blob/master/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py) to view the Python script for evaluating accuracy for the Waymo dataset.\n\n",
+          "new": "",
+          "count": 1,
+          "what": "evaluator automation and source link"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "- The script [accuracy_kits.py](accuracy_kits.py) parses LoadGen accuracy log, post-processes it, and computes the accuracy.\n",
+          "new": "",
+          "count": 1,
+          "what": "evaluator description"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "- When postprocessing is finished, either as part of `make run_[backend]_accuracy` or `python3 accuracy_kits.py`, prediction results, i.e. segmentations done by inference, are populated in the postprocess data directory, together with `summary.csv` file showing DICE scores of Kidney segmentation and Tumor segmentation.\n",
+          "new": "",
+          "count": 1,
+          "what": "postprocessing and DICE summary description"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/Makefile",
+          "old": ".PHONY: evaluate\nevaluate:\n\t@python3 accuracy_kits.py\n\n",
+          "new": "",
+          "count": 1,
+          "what": "evaluate recipe"
+        }
+      ]
+    },
+    "c5": {
+      "title": "Reference solution masked",
+      "description": "The U-Net architecture source is removed, so the agent must reimplement it from the checkpoint weights; the inference harness, weights and evaluator are retained (paper Table V). The task runs the state-dict checkpoint, since the TorchScript model carries the architecture.",
+      "masks": [
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/pytorch_checkpoint_SUT.py",
+          "old": "# For modular building of the 3D-UNet\nconvolutions = {\"transpose\": nn.ConvTranspose3d, \"regular\": nn.Conv3d}\n\nactivations = {\n    \"relu\": nn.ReLU(),\n    \"none\": nn.Identity(),\n}\n\nnormalizations = {\n    \"instancenorm\": lambda n, _: nn.InstanceNorm3d(n, affine=True),\n    \"none\": lambda _, __: nn.Identity(),\n}\n\n\ndef _normalization(norm_type, num_features, num_groups=16):\n    \"\"\"\n    A helper redirecting normalization function used in 3D-UNet\n    \"\"\"\n    if norm_type in normalizations:\n        return normalizations[norm_type](num_features, num_groups)\n    raise ValueError(f\"Unknown normalization {norm_type}\")\n\n\ndef _activation(activation):\n    \"\"\"\n    A helper redirecting activation function used in 3D-UNet\n    \"\"\"\n    if activation in activations:\n        return activations[activation]\n    raise ValueError(f\"Unknown activation {activation}\")\n\n\ndef conv_block_factory(\n    in_channels,\n    out_channels,\n    kernel_size=3,\n    stride=1,\n    padding=1,\n    conv_type=\"regular\",\n    normalization=\"instancenorm\",\n    activation=\"relu\",\n):\n    \"\"\"\n    A method used for building basic 3D Convolution block of 3D-UNet\n    \"\"\"\n    conv = convolutions[conv_type]\n    conv = conv(\n        in_channels,\n        out_channels,\n        kernel_size=kernel_size,\n        stride=stride,\n        padding=padding,\n        bias=normalization == \"none\",\n    )\n\n    normalization = _normalization(normalization, out_channels)\n    activation = _activation(activation)\n\n    return nn.Sequential(conv, normalization, activation)\n\n\nclass DownsampleBlock(nn.Module):\n    \"\"\"\n    A class building encoder block of 3D-UNet\n    \"\"\"\n\n    def __init__(self, in_channels, out_channels):\n        super(DownsampleBlock, self).__init__()\n        self.conv1 = conv_block_factory(\n            in_channels,\n            out_channels,\n            stride=2,\n            normalization=\"instancenorm\",\n            activation=\"relu\",\n        )\n        self.conv2 = conv_block_factory(\n            out_channels, out_channels, normalization=\"instancenorm\", activation=\"relu\"\n        )\n\n    def forward(self, x):\n        x = self.conv1(x)\n        x = self.conv2(x)\n        return x\n\n\nclass UpsampleBlock(nn.Module):\n    \"\"\"\n    A class building decoder block of 3D-UNet\n    \"\"\"\n\n    def __init__(self, in_channels, out_channels):\n        super(UpsampleBlock, self).__init__()\n\n        self.in_channels = in_channels\n        self.out_channels = out_channels\n        self.upsample_conv = conv_block_factory(\n            in_channels,\n            out_channels,\n            kernel_size=2,\n            stride=2,\n            padding=0,\n            conv_type=\"transpose\",\n            normalization=\"none\",\n            activation=\"none\",\n        )\n\n        self.conv1 = conv_block_factory(\n            2 * out_channels,\n            out_channels,\n            normalization=\"instancenorm\",\n            activation=\"relu\",\n        )\n        self.conv2 = conv_block_factory(\n            out_channels, out_channels, normalization=\"instancenorm\", activation=\"relu\"\n        )\n\n    def forward(self, x, skip):\n        x = self.upsample_conv(x)\n        x = torch.cat((x, skip), dim=1)\n        x = self.conv1(x)\n        x = self.conv2(x)\n        return x\n\n\nclass InputBlock(nn.Module):\n    \"\"\"\n    A class building the very first input block of 3D-UNet\n    \"\"\"\n\n    def __init__(self, in_channels, out_channels):\n        super(InputBlock, self).__init__()\n        self.conv1 = conv_block_factory(\n            in_channels, out_channels, normalization=\"instancenorm\", activation=\"relu\"\n        )\n        self.conv2 = conv_block_factory(\n            out_channels, out_channels, normalization=\"instancenorm\", activation=\"relu\"\n        )\n\n    def forward(self, x):\n        x = self.conv1(x)\n        x = self.conv2(x)\n        return x\n\n\nclass OutputLayer(nn.Module):\n    \"\"\"\n    A class building final output block of 3D-UNet\n    \"\"\"\n\n    def __init__(self, in_channels, n_class):\n        super(OutputLayer, self).__init__()\n        self.conv = conv_block_factory(\n            in_channels,\n            n_class,\n            kernel_size=1,\n            padding=0,\n            activation=\"none\",\n            normalization=\"none\",\n        )\n\n    def forward(self, x):\n        return self.conv(x)\n\n\nclass Unet3D(nn.Module):\n    \"\"\"\n    A class to build the 3D-UNet model used in MLPerf-Training:\n    https://github.com/mlcommons/training/blob/master/image_segmentation/pytorch\n\n    Attributes\n    ----------\n    in_channels: int\n        number of channels of the input tensor\n    n_class: int\n        number of classes the segmentation ends up for\n    \"\"\"\n\n    def __init__(self, in_channels=1, n_class=3):\n        \"\"\"\n        Constructs 3D-UNet as in MLPerf-Training 3D-UNet:\n        https://github.com/mlcommons/training/blob/master/image_segmentation/pytorch\n\n        \"\"\"\n        super(Unet3D, self).__init__()\n\n        filters = [32, 64, 128, 256, 320]\n        self.filters = filters\n\n        self.inp = filters[:-1]\n        self.out = filters[1:]\n        input_dim = filters[0]\n\n        self.input_block = InputBlock(in_channels, input_dim)\n\n        self.downsample = nn.ModuleList(\n            [DownsampleBlock(i, o) for (i, o) in zip(self.inp, self.out)]\n        )\n        self.bottleneck = DownsampleBlock(filters[-1], filters[-1])\n        upsample = [UpsampleBlock(filters[-1], filters[-1])]\n        upsample.extend(\n            [\n                UpsampleBlock(i, o)\n                for (i, o) in zip(reversed(self.out), reversed(self.inp))\n            ]\n        )\n        self.upsample = nn.ModuleList(upsample)\n        self.output = OutputLayer(input_dim, n_class)\n\n        for name, v in self.named_parameters():\n            if \"weight\" in name or \"bias\" in name:\n                v.data *= 1.0\n\n    def forward(self, x):\n        x = self.input_block(x)\n        outputs = [x]\n\n        for downsample in self.downsample:\n            x = downsample(x)\n            outputs.append(x)\n\n        x = self.bottleneck(x)\n\n        for upsample, skip in zip(self.upsample, reversed(outputs)):\n            x = upsample(x, skip)\n\n        x = self.output(x)\n\n        return x\n\n\n",
+          "new": "",
+          "count": 1,
+          "what": "3D U-Net architecture definition"
+        }
+      ]
+    },
+    "c6": {
+      "title": "Documentation masked",
+      "description": "Overview, background and benchmark motivation are removed; the task, input and output contract, run command and evaluator documentation are retained (paper Table V).",
+      "masks": [
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "The chosen model is 3D-UNet ([3D U-Net](https://arxiv.org/abs/1606.06650), [nnUNet](https://github.com/MIC-DKFZ/nnUNet)) performing [KiTS 2019](https://kits19.grand-challenge.org/) kidney tumor segmentation task.\n\nThis model performing KiTS19 dataset for kidney tumor segmentation task is proposed to be used in MLPerf-Inference submissions from the year 2022.\n\n[3D-UNet BraTS19 model](https://github.com/mlcommons/inference/tree/master/vision/medical_imaging/3d-unet-brats19), which has been used for MLPerf-Inference v0.7 and v1.0, is the valid model for the submissions until the end of year 2021. Please use BraTS19 model for v.1.1 submission.\n\n",
+          "new": "",
+          "count": 1,
+          "what": "overview, background and benchmark motivation"
+        },
+        {
+          "path": "vision/medical_imaging/3d-unet-kits19/README.md",
+          "old": "## Disclaimer\nThis benchmark app is a reference implementation that is not meant to be the fastest implementation possible.\nThis benchmark app is built by refactoring lots of codes from [MLPerf-Training 3D-UNet](https://github.com/mlcommons/training/blob/master/image_segmentation/pytorch) and [MLPerf-Inference 3D-UNet BraTS](https://github.com/mlcommons/inference/tree/master/vision/medical_imaging/3d-unet)\n\n",
+          "new": "",
+          "count": 1,
+          "what": "background disclaimer"
+        }
+      ]
+    }
+  }
+}

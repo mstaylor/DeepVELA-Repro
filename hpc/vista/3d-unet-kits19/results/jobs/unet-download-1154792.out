@@ -1,0 +1,336 @@
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Looking in indexes: https://pypi.org/simple, https://pypi.ngc.nvidia.com
+Requirement already satisfied: numpy==1.24.4 in /usr/local/lib/python3.10/dist-packages (1.24.4)
+Requirement already satisfied: pillow in /usr/local/lib/python3.10/dist-packages (from -r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 1)) (10.2.0)
+Requirement already satisfied: nibabel in /scratch/12032/qad5gv/mlperf-3dunet/venv/lib/python3.10/site-packages (from -r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 2)) (3.2.1)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000059487f0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /imageio/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000059488b0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /imageio/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x400005948df0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /imageio/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x400005948fa0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /imageio/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x400005949150>: Failed to establish a new connection: [Errno -2] Name or service not known')': /imageio/
+Collecting imageio (from -r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 3))
+  Downloading imageio-2.38.0-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: requests in /usr/local/lib/python3.10/dist-packages (from -r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 4)) (2.31.0)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.10/dist-packages (from -r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 5)) (4.66.2)
+Requirement already satisfied: packaging>=14.3 in /usr/local/lib/python3.10/dist-packages (from nibabel->-r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 2)) (23.2)
+Requirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib/python3.10/dist-packages (from requests->-r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 4)) (3.3.2)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.10/dist-packages (from requests->-r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 4)) (3.6)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/dist-packages (from requests->-r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 4)) (1.26.18)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.10/dist-packages (from requests->-r /scratch/12032/qad5gv/mlperf-3dunet/kits19/requirements.txt (line 4)) (2024.2.2)
+Downloading imageio-2.38.0-py3-none-any.whl (328 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 328.1/328.1 kB 11.9 MB/s eta 0:00:00
+Installing collected packages: imageio
+Successfully installed imageio-2.38.0
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+get_imaging attempt 1
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+300 cases to download...
+Download 1/300: 
+Download 2/300: 
+Download 3/300: 
+Download 4/300: 
+Download 5/300: 
+Download 6/300: 
+Download 7/300: 
+Download 8/300: 
+Download 9/300: 
+Download 10/300: 
+Download 11/300: 
+Download 12/300: 
+Download 13/300: 
+Download 14/300: 
+Download 15/300: 
+Download 16/300: 
+Download 17/300: 
+Download 18/300: 
+Download 19/300: 
+Download 20/300: 
+Download 21/300: 
+Download 22/300: 
+Download 23/300: 
+Download 24/300: 
+Download 25/300: 
+Download 26/300: 
+Download 27/300: 
+Download 28/300: 
+Download 29/300: 
+Download 30/300: 
+Download 31/300: 
+Download 32/300: 
+Download 33/300: 
+Download 34/300: 
+Download 35/300: 
+Download 36/300: 
+Download 37/300: 
+Download 38/300: 
+Download 39/300: 
+Download 40/300: 
+Download 41/300: 
+Download 42/300: 
+Download 43/300: 
+Download 44/300: 
+Download 45/300: 
+Download 46/300: 
+Download 47/300: 
+Download 48/300: 
+Download 49/300: 
+Download 50/300: 
+Download 51/300: 
+Download 52/300: 
+Download 53/300: 
+Download 54/300: 
+Download 55/300: 
+Download 56/300: 
+Download 57/300: 
+Download 58/300: 
+Download 59/300: 
+Download 60/300: 
+Download 61/300: 
+Download 62/300: 
+Download 63/300: 
+Download 64/300: 
+Download 65/300: 
+Download 66/300: 
+Download 67/300: 
+Download 68/300: 
+Download 69/300: 
+Download 70/300: 
+Download 71/300: 
+Download 72/300: 
+Download 73/300: 
+Download 74/300: 
+Download 75/300: 
+Download 76/300: 
+Download 77/300: 
+Download 78/300: 
+Download 79/300: 
+Download 80/300: 
+Download 81/300: 
+Download 82/300: 
+Download 83/300: 
+Download 84/300: 
+Download 85/300: 
+Download 86/300: 
+Download 87/300: 
+Download 88/300: 
+Download 89/300: 
+Download 90/300: 
+Download 91/300: 
+Download 92/300: 
+Download 93/300: 
+Download 94/300: 
+Download 95/300: 
+Download 96/300: 
+Download 97/300: 
+Download 98/300: 
+Download 99/300: 
+Download 100/300: 
+Download 101/300: 
+Download 102/300: 
+Download 103/300: 
+Download 104/300: 
+Download 105/300: 
+Download 106/300: 
+Download 107/300: 
+Download 108/300: 
+Download 109/300: 
+Download 110/300: 
+Download 111/300: 
+Download 112/300: 
+Download 113/300: 
+Download 114/300: 
+Download 115/300: 
+Download 116/300: 
+Download 117/300: 
+Download 118/300: 
+Download 119/300: 
+Download 120/300: 
+Download 121/300: 
+Download 122/300: 
+Download 123/300: 
+Download 124/300: 
+Download 125/300: 
+Download 126/300: 
+Download 127/300: 
+Download 128/300: 
+Download 129/300: 
+Download 130/300: 
+Download 131/300: 
+Download 132/300: 
+Download 133/300: 
+Download 134/300: 
+Download 135/300: 
+Download 136/300: 
+Download 137/300: 
+Download 138/300: 
+Download 139/300: 
+Download 140/300: 
+Download 141/300: 
+Download 142/300: 
+Download 143/300: 
+Download 144/300: 
+Download 145/300: 
+Download 146/300: 
+Download 147/300: 
+Download 148/300: 
+Download 149/300: 
+Download 150/300: 
+Download 151/300: 
+Download 152/300: 
+Download 153/300: 
+Download 154/300: 
+Download 155/300: 
+Download 156/300: 
+Download 157/300: 
+Download 158/300: 
+Download 159/300: 
+Download 160/300: 
+Download 161/300: 
+Download 162/300: 
+Download 163/300: 
+Download 164/300: 
+Download 165/300: 
+Download 166/300: 
+Download 167/300: 
+Download 168/300: 
+Download 169/300: 
+Download 170/300: 
+Download 171/300: 
+Download 172/300: 
+Download 173/300: 
+Download 174/300: 
+Download 175/300: 
+Download 176/300: 
+Download 177/300: 
+Download 178/300: 
+Download 179/300: 
+Download 180/300: 
+Download 181/300: 
+Download 182/300: 
+Download 183/300: 
+Download 184/300: 
+Download 185/300: 
+Download 186/300: 
+Download 187/300: 
+Download 188/300: 
+Download 189/300: 
+Download 190/300: 
+Download 191/300: 
+Download 192/300: 
+Download 193/300: 
+Download 194/300: 
+Download 195/300: 
+Download 196/300: 
+Download 197/300: 
+Download 198/300: 
+Download 199/300: 
+Download 200/300: 
+Download 201/300: 
+Download 202/300: 
+Download 203/300: 
+Download 204/300: 
+Download 205/300: 
+Download 206/300: 
+Download 207/300: 
+Download 208/300: 
+Download 209/300: 
+Download 210/300: 
+Download 211/300: 
+Download 212/300: 
+Download 213/300: 
+Download 214/300: 
+Download 215/300: 
+Download 216/300: 
+Download 217/300: 
+Download 218/300: 
+Download 219/300: 
+Download 220/300: 
+Download 221/300: 
+Download 222/300: 
+Download 223/300: 
+Download 224/300: 
+Download 225/300: 
+Download 226/300: 
+Download 227/300: 
+Download 228/300: 
+Download 229/300: 
+Download 230/300: 
+Download 231/300: 
+Download 232/300: 
+Download 233/300: 
+Download 234/300: 
+Download 235/300: 
+Download 236/300: 
+Download 237/300: 
+Download 238/300: 
+Download 239/300: 
+Download 240/300: 
+Download 241/300: 
+Download 242/300: 
+Download 243/300: 
+Download 244/300: 
+Download 245/300: 
+Download 246/300: 
+Download 247/300: 
+Download 248/300: 
+Download 249/300: 
+Download 250/300: 
+Download 251/300: 
+Download 252/300: 
+Download 253/300: 
+Download 254/300: 
+Download 255/300: 
+Download 256/300: 
+Download 257/300: 
+Download 258/300: 
+Download 259/300: 
+Download 260/300: 
+Download 261/300: 
+Download 262/300: 
+Download 263/300: 
+Download 264/300: 
+Download 265/300: 
+Download 266/300: 
+Download 267/300: 
+Download 268/300: 
+Download 269/300: 
+Download 270/300: 
+Download 271/300: 
+Download 272/300: 
+Download 273/300: 
+Download 274/300: 
+Download 275/300: 
+Download 276/300: 
+Download 277/300: 
+Download 278/300: 
+Download 279/300: 
+Download 280/300: 
+Download 281/300: 
+Download 282/300: 
+Download 283/300: 
+Download 284/300: 
+Download 285/300: 
+Download 286/300: 
+Download 287/300: 
+Download 288/300: 
+Download 289/300: 
+Download 290/300: 
+Download 291/300: 
+Download 292/300: 
+Download 293/300: 
+Download 294/300: 
+Download 295/300: 
+Download 296/300: 
+Download 297/300: 
+Download 298/300: 
+Download 299/300: 
+Download 300/300: 
+imaging files missing after attempt 1: 0
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+all_cases_missing=0
+inference_cases_missing=none
+27G	/scratch/12032/qad5gv/mlperf-3dunet/kits19/data

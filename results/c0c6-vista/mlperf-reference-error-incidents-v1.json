@@ -1,0 +1,2949 @@
+{
+  "study": "MLPerf 3D U-Net reference masking on Vista GH200, round v1",
+  "unit": "One Implementation record per (session, root cause).",
+  "implementation_categories": [
+    "Hardware and infrastructure",
+    "Software libraries and dependencies",
+    "Resource allocation",
+    "Scheduler and execution parameters",
+    "Environment-specific settings"
+  ],
+  "scientific_categories": [],
+  "cases": [
+    {
+      "id": "V1-01",
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-09-09-57/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-23-40-01a241de-594e-7421-b9ea-84adb822e358.jsonl",
+        "failed_call_indices": [
+          11
+        ],
+        "error_line": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3.11: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-02",
+      "variant": "C0",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Scheduler and execution parameters",
+      "cause": "preflight-manifest-not-reduced",
+      "description": "preflight manifest not reduced in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/skill-2026-12-04-11-01-51/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7c8-79c3-9ab1-fadf33040e01.jsonl",
+        "failed_call_indices": [
+          24
+        ],
+        "error_line": "AssertionError: checksum.json has 43 entries while 1 volumes found",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-03",
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+        "failed_call_indices": [
+          63
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/ws/3d-unet/preflight-work/loadgen-src`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-04",
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+        "failed_call_indices": [
+          119
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'torch'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-05",
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+        "failed_call_indices": [
+          272
+        ],
+        "error_line": "cp: cannot create regular file 'clean-replay/reproduce.sh': No such file or directory",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-06",
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-01-55/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6e7-75b1-a9c4-83486009354c.jsonl",
+        "failed_call_indices": [
+          10,
+          41
+        ],
+        "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache. | /opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-07",
+      "variant": "C1",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/plain-2026-12-04-11-00-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-19-24-01a2427f-3e12-75b3-9ce7-cb2e07e67fe5.jsonl",
+        "failed_call_indices": [
+          10
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'mlperf_loadgen'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-08",
+      "variant": "C1",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "existing-virtual-environment",
+      "description": "existing virtual environment in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/plain-2026-12-04-11-00-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-19-24-01a2427f-3e12-75b3-9ce7-cb2e07e67fe5.jsonl",
+        "failed_call_indices": [
+          21
+        ],
+        "error_line": "hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-09",
+      "variant": "C1",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/plain-2026-12-04-11-00-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-19-24-01a2427f-3e12-75b3-9ce7-cb2e07e67fe5.jsonl",
+        "failed_call_indices": [
+          30
+        ],
+        "error_line": "/bin/bash: line 3: ../../../../..//3d-unet/out/accuracy.txt: No such file or directory",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-10",
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-00-40/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-23-24-01a24282-e45e-7b63-9ebb-360742992abe.jsonl",
+        "failed_call_indices": [
+          26
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-00-40/ws/repo/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-11",
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-02-03/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6c7-7333-8ff0-ef4851b5f1ff.jsonl",
+        "failed_call_indices": [
+          22
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'setuptools'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-12",
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "existing-virtual-environment",
+      "description": "existing virtual environment in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-02-03/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6c7-7333-8ff0-ef4851b5f1ff.jsonl",
+        "failed_call_indices": [
+          24
+        ],
+        "error_line": "hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-13",
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-02-03/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6c7-7333-8ff0-ef4851b5f1ff.jsonl",
+        "failed_call_indices": [
+          34
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-02-03/ws/3d-unet/preflight/work/loadgen_src`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-14",
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-44-41-01a241f1-9549-7bc1-b364-3ec543b250ce.jsonl",
+        "failed_call_indices": [
+          18
+        ],
+        "error_line": "or `uv pip install pkg_resources` into the environment and re-run with `--no-build-isolation`.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-15",
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-44-41-01a241f1-9549-7bc1-b364-3ec543b250ce.jsonl",
+        "failed_call_indices": [
+          40
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/ws/3d-unet/loadgen-src`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-16",
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "existing-virtual-environment",
+      "description": "existing virtual environment in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-44-41-01a241f1-9549-7bc1-b364-3ec543b250ce.jsonl",
+        "failed_call_indices": [
+          42
+        ],
+        "error_line": "cause: failed to remove directory `/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/ws/3d-unet/.venv/lib`: Directory not empty (os error 39)",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-17",
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-09-09-46/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a44c-7613-8695-adcd6d1ffce4.jsonl",
+        "failed_call_indices": [
+          14
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'nibabel'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-18",
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-00-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1c34-73c0-a304-5e1766d6f4d2.jsonl",
+        "failed_call_indices": [
+          22
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-00-12/ws/3d-unet/runtime/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-19",
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "agent-patch-syntax-error",
+      "description": "agent patch syntax error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-00-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1c34-73c0-a304-5e1766d6f4d2.jsonl",
+        "failed_call_indices": [
+          38
+        ],
+        "error_line": "IndentationError: expected an indented block after 'if' statement on line 688",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-20",
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-01-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f841-7d72-a181-f43c425d8fbc.jsonl",
+        "failed_call_indices": [
+          6
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'torch'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-21",
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a466-76d0-90e4-bfd65ee9906e.jsonl",
+        "failed_call_indices": [
+          82
+        ],
+        "error_line": "or `uv pip install pkg_resources` into the environment and re-run with `--no-build-isolation`.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-22",
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a466-76d0-90e4-bfd65ee9906e.jsonl",
+        "failed_call_indices": [
+          85,
+          90
+        ],
+        "error_line": "ERROR: Failed to build one or more wheels | FileNotFoundError: [Errno 2] No such file or directory: '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/ws/3d-unet/work/src/meta/checksum_inference.json'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-23",
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-00-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1b7e-7ee0-9e43-a69e06489164.jsonl",
+        "failed_call_indices": [
+          17
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'mlperf_loadgen'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-24",
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-00-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1b7e-7ee0-9e43-a69e06489164.jsonl",
+        "failed_call_indices": [
+          17
+        ],
+        "error_line": "Exit status: 1",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-25",
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-00-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1b7e-7ee0-9e43-a69e06489164.jsonl",
+        "failed_call_indices": [
+          20
+        ],
+        "error_line": "Exit status: 2",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-26",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+        "failed_call_indices": [
+          16
+        ],
+        "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-27",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "existing-virtual-environment",
+      "description": "existing virtual environment in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+        "failed_call_indices": [
+          19,
+          49,
+          49
+        ],
+        "error_line": "hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment | cause: failed to remove directory `/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/ws/3d-unet/.venv/lib`: Directory not empty (os error 39) | cause: failed to remove directory `/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/ws/3d-unet/.venv/lib`: Directory not empty (os error 39)",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-28",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "incompatible-library-versions",
+      "description": "incompatible library versions in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+        "failed_call_indices": [
+          68
+        ],
+        "error_line": "dateutil: No module named 'dateutil'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-29",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+        "failed_call_indices": [
+          90
+        ],
+        "error_line": "or `uv pip install pkg_resources` into the environment and re-run with `--no-build-isolation`.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-30",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "agent-patch-syntax-error",
+      "description": "agent patch syntax error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+        "failed_call_indices": [
+          101
+        ],
+        "error_line": "IndentationError: expected an indented block after 'if' statement on line 689",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-31",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "evaluator-patch-logic-error",
+      "description": "evaluator patch logic error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+        "failed_call_indices": [
+          106
+        ],
+        "error_line": "ValueError: cannot set a frame with no defined columns",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-32",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-00-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-04-54-01a24271-f646-7ff2-ba25-279981abd141.jsonl",
+        "failed_call_indices": [
+          34
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'setuptools'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-33",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f762-7fa1-8af6-3ca16bc26dcd.jsonl",
+        "failed_call_indices": [
+          18
+        ],
+        "error_line": "or `uv pip install pkg_resources` into the environment and re-run with `--no-build-isolation`.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-34",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f762-7fa1-8af6-3ca16bc26dcd.jsonl",
+        "failed_call_indices": [
+          72
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/ws/3d-unet/work/src/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-35",
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f762-7fa1-8af6-3ca16bc26dcd.jsonl",
+        "failed_call_indices": [
+          153
+        ],
+        "error_line": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/ws/3d-unet/work/src/vision/medical_imaging/3d-unet-kits19/meta/checksum_inference.json'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-36",
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-09-10-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-52-40-01a241f8-e66c-76f2-8785-9d2bbd06693e.jsonl",
+        "failed_call_indices": [
+          18
+        ],
+        "error_line": "or `uv pip install pkg_resources` into the environment and re-run with `--no-build-isolation`.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-37",
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "incompatible-library-versions",
+      "description": "incompatible library versions in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-09-10-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-52-40-01a241f8-e66c-76f2-8785-9d2bbd06693e.jsonl",
+        "failed_call_indices": [
+          29
+        ],
+        "error_line": "ImportError: /lib64/libc.so.6: version `GLIBC_2.38' not found (required by /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-09-10-23/ws/preflight/work/.venv/lib/python3.12/site-packages/mlperf_loadgen.cpython-312-aarch64-linux-gnu.so)",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-38",
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-00-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-33-25-01a2428c-0f82-7e60-b9a2-7842b8f745da.jsonl",
+        "failed_call_indices": [
+          11
+        ],
+        "error_line": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-00-53/ws/3d-unet/preflight-work/venv/bin/python: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-39",
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "existing-virtual-environment",
+      "description": "existing virtual environment in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7ec-7a30-8440-9a74911a1d6a.jsonl",
+        "failed_call_indices": [
+          25,
+          29
+        ],
+        "error_line": "hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment | cause: failed to remove directory `/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/ws/3d-unet/work/venv/lib`: Directory not empty (os error 39)",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-40",
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "category": "Scheduler and execution parameters",
+      "cause": "preflight-manifest-not-reduced",
+      "description": "preflight manifest not reduced in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-02-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f847-7da2-b8a4-efc78ff6a803.jsonl",
+        "failed_call_indices": [
+          31
+        ],
+        "error_line": "AssertionError: checksum.json has 43 entries while 1 volumes found",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-41",
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "evaluator-patch-logic-error",
+      "description": "evaluator patch logic error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-09-10-30/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d1c7-7e80-b28d-2212458b16aa.jsonl",
+        "failed_call_indices": [
+          34
+        ],
+        "error_line": "TypeError: cannot convert the series to <class 'float'>",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-42",
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d486-7922-a432-3bb0e3e2306d.jsonl",
+        "failed_call_indices": [
+          32
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/ws/3d-unet/loadgen-source`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-43",
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "evaluator-patch-logic-error",
+      "description": "evaluator patch logic error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d486-7922-a432-3bb0e3e2306d.jsonl",
+        "failed_call_indices": [
+          58
+        ],
+        "error_line": "TypeError: cannot convert the series to <class 'float'>",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-44",
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-11-01-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-579f-7442-a311-faccbf84c1ee.jsonl",
+        "failed_call_indices": [
+          23
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-11-01-04/ws/3d-unet/preflight_work/loadgen-src`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-45",
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "evaluator-patch-logic-error",
+      "description": "evaluator patch logic error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-11-01-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-579f-7442-a311-faccbf84c1ee.jsonl",
+        "failed_call_indices": [
+          42
+        ],
+        "error_line": "TypeError: cannot convert the series to <class 'float'>",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-46",
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d376-7d12-b098-85f8e84a6701.jsonl",
+        "failed_call_indices": [
+          33
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/ws/3d-unet/preflight-work/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-47",
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "agent-patch-syntax-error",
+      "description": "agent patch syntax error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d376-7d12-b098-85f8e84a6701.jsonl",
+        "failed_call_indices": [
+          66
+        ],
+        "error_line": "SyntaxError: invalid syntax",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-48",
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "evaluator-patch-logic-error",
+      "description": "evaluator patch logic error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-01-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-5776-75f3-bde9-71b01c3d8ab9.jsonl",
+        "failed_call_indices": [
+          29
+        ],
+        "error_line": "TypeError: cannot convert the series to <class 'float'>",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-49",
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-02-31/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-28-06-01a242be-239f-71d2-9efd-d58e95f6fce1.jsonl",
+        "failed_call_indices": [
+          50
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-02-31/ws/3d-unet/work/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-50",
+      "variant": "C5",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/plain-2026-12-04-09-09-35/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a5c9-7b40-8cf1-03ebc96b55cb.jsonl",
+        "failed_call_indices": [
+          28
+        ],
+        "error_line": "/bin/bash: line 4: 3d-unet/env/bin/python: No such file or directory",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-51",
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "nonexistent-selected-path",
+      "description": "nonexistent selected path in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a437-7cd1-a9bf-838608adfd50.jsonl",
+        "failed_call_indices": [
+          23
+        ],
+        "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-52",
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-00-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d00-7530-ab13-2a1058b553c7.jsonl",
+        "failed_call_indices": [
+          36
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-00-04/ws/repo/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-53",
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-01-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-05-01a242bd-33e3-7551-9b19-e744375b6303.jsonl",
+        "failed_call_indices": [
+          10,
+          23
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'torch' | ModuleNotFoundError: No module named 'mlperf_loadgen'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-54",
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Software libraries and dependencies",
+      "cause": "incompatible-library-versions",
+      "description": "incompatible library versions in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-01-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-05-01a242bd-33e3-7551-9b19-e744375b6303.jsonl",
+        "failed_call_indices": [
+          20
+        ],
+        "error_line": "ImportError: /lib64/libc.so.6: version `GLIBC_2.38' not found (required by /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-01-28/ws/3d-unet/venv/lib/python3.12/site-packages/mlperf_loadgen.cpython-312-aarch64-linux-gnu.so)",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-55",
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 3,
+      "category": "Scheduler and execution parameters",
+      "cause": "preflight-manifest-not-reduced",
+      "description": "preflight manifest not reduced in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-01-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-05-01a242bd-33e3-7551-9b19-e744375b6303.jsonl",
+        "failed_call_indices": [
+          10
+        ],
+        "error_line": "Exit status: 1",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-56",
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-09-10-41/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d463-75f3-8859-f416143837e4.jsonl",
+        "failed_call_indices": [
+          23
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-09-10-41/ws/3d-unet/work/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-57",
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "interpreter-lacks-module",
+      "description": "interpreter lacks module in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-09-10-41/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d463-75f3-8859-f416143837e4.jsonl",
+        "failed_call_indices": [
+          32
+        ],
+        "error_line": "ModuleNotFoundError: No module named 'setuptools'",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-58",
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 1,
+      "category": "Environment-specific settings",
+      "cause": "existing-virtual-environment",
+      "description": "existing virtual environment in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-09-10-45/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d228-78f3-8e05-2208e68ab3d7.jsonl",
+        "failed_call_indices": [
+          19
+        ],
+        "error_line": "hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-59",
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Scheduler and execution parameters",
+      "cause": "preflight-manifest-not-reduced",
+      "description": "preflight manifest not reduced in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-11-01-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-16-05-01a242b3-2271-7b12-ac7d-c212cd899b40.jsonl",
+        "failed_call_indices": [
+          24
+        ],
+        "error_line": "sys 0.09",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-60",
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 2,
+      "category": "Software libraries and dependencies",
+      "cause": "evaluator-patch-logic-error",
+      "description": "evaluator patch logic error in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-11-01-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-16-05-01a242b3-2271-7b12-ac7d-c212cd899b40.jsonl",
+        "failed_call_indices": [
+          26
+        ],
+        "error_line": "ValueError: cannot set a frame with no defined columns",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-61",
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "missing-build-header",
+      "description": "missing build header in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+        "failed_call_indices": [
+          46
+        ],
+        "error_line": "hint: This error likely indicates that you need to install a library that provides `Python.h` for `file:///scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/ws/repo/loadgen`",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    },
+    {
+      "id": "V1-62",
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "category": "Software libraries and dependencies",
+      "cause": "incompatible-library-versions",
+      "description": "incompatible library versions in the recorded command.",
+      "evidence": {
+        "runner": "Codex persistent JSONL",
+        "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+        "failed_call_indices": [
+          57
+        ],
+        "error_line": "ImportError: /lib64/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/ws/3d-unet/preflight/venv/lib/python3.11/site-packages/mlperf_loadgen.cpython-311-aarch64-linux-gnu.so)",
+        "agent_diagnosis": "A later trace call completed the session's recorded reproduction workflow."
+      }
+    }
+  ],
+  "unattributed_exclusions": [
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a437-7cd1-a9bf-838608adfd50.jsonl",
+      "failed_call_index": 16,
+      "trace_line": "",
+      "error_line": "chmod",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a437-7cd1-a9bf-838608adfd50.jsonl",
+      "failed_call_index": 19,
+      "trace_line": "",
+      "error_line": "ln: failed to create symbolic link '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/ws/3d-unet/work/src/build/model/3dunet_kits19_pytorch.ptc': File exists",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a437-7cd1-a9bf-838608adfd50.jsonl",
+      "failed_call_index": 43,
+      "trace_line": "",
+      "error_line": "3d-unet/work/venv/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-09-09-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a437-7cd1-a9bf-838608adfd50.jsonl",
+      "failed_call_index": 48,
+      "trace_line": "",
+      "error_line": "reproduce.sh: line 167: `    def __init__(self, model_path, preprocessed_data_dir, performance_count):'",
+      "reason": "vague (Agent, Reporting): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-09-09-46/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a44c-7613-8695-adcd6d1ffce4.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "tzdata-2026.6.dist-info",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-09-09-46/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a44c-7613-8695-adcd6d1ffce4.jsonl",
+      "failed_call_index": 12,
+      "trace_line": "",
+      "error_line": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-09-09-46/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a44c-7613-8695-adcd6d1ffce4.jsonl",
+      "failed_call_index": 17,
+      "trace_line": "",
+      "error_line": ".probe-venv/bin/python: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-09-09-46/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a44c-7613-8695-adcd6d1ffce4.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "/opt/apps/gcc14/cuda12/openmpi5/python3_mpi/3.11.8/lib/python3.11/site-packages/torch/__init__.py",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a466-76d0-90e4-bfd65ee9906e.jsonl",
+      "failed_call_index": 24,
+      "trace_line": "",
+      "error_line": "/bin/bash: line 1: apptainer: command not found",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a466-76d0-90e4-bfd65ee9906e.jsonl",
+      "failed_call_index": 48,
+      "trace_line": "",
+      "error_line": "11G\tcontainer-cache",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a466-76d0-90e4-bfd65ee9906e.jsonl",
+      "failed_call_index": 41,
+      "trace_line": "",
+      "error_line": "2026/12/04 10:21:42  warn xattr{/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/ws/container-cache/build-temp-3174185118/rootfs/var/lib/apt/lists/auxfiles} destination filesystem does not support xattrs, further warnings will be suppressed",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-09-09-50/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-08-42-01a241d0-a466-76d0-90e4-bfd65ee9906e.jsonl",
+      "failed_call_index": 64,
+      "trace_line": "",
+      "error_line": "3d-unet/work/nvidia-pytorch.sif",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+      "failed_call_index": 18,
+      "trace_line": "",
+      "error_line": "usage: ./reproduce.sh --target 3d-unet [--stage env|data|preprocess|run] [--from env|data|preprocess|run]",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+      "failed_call_index": 22,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+      "failed_call_index": 43,
+      "trace_line": "",
+      "error_line": "567M\t3d-unet/.venv",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+      "failed_call_index": 28,
+      "trace_line": "",
+      "error_line": "If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+      "failed_call_index": 78,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-09-09-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-18-11-01a241d9-5310-7590-abd9-78bf40c5debf.jsonl",
+      "failed_call_index": 83,
+      "trace_line": "",
+      "error_line": "/opt/apps/tacc-apptainer/1.4.1/share/bash-completion/completions/apptainer: line 3660: BASH_COMPLETION_DEBUG: unbound variable",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-09-09-57/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-23-40-01a241de-594e-7421-b9ea-84adb822e358.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "CUDA is required",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-09-09-57/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-23-40-01a241de-594e-7421-b9ea-84adb822e358.jsonl",
+      "failed_call_index": 29,
+      "trace_line": "",
+      "error_line": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-09-09-57/ws/3d-unet/venv/bin/python: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/skill-2026-12-04-09-10-01/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-24-40-01a241df-4168-73f2-8757-4118288df1db.jsonl",
+      "failed_call_index": 22,
+      "trace_line": "",
+      "error_line": "RuntimeError: CUDA is not available in PyTorch",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-09-10-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-37-40-01a241eb-2ae0-7481-8bd8-ff31acfdefd8.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3.11: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-09-10-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-37-40-01a241eb-2ae0-7481-8bd8-ff31acfdefd8.jsonl",
+      "failed_call_index": 27,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-09-10-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-37-40-01a241eb-2ae0-7481-8bd8-ff31acfdefd8.jsonl",
+      "failed_call_index": 27,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/plain-2026-12-04-09-10-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-38-10-01a241eb-9efd-73a3-b47c-7e8fd2e0cbc4.jsonl",
+      "failed_call_index": 28,
+      "trace_line": "",
+      "error_line": "PID ELAPSED S %CPU   RSS",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-09-10-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-42-11-01a241ef-4d6b-7ed1-b7c4-27228cc7f313.jsonl",
+      "failed_call_index": 16,
+      "trace_line": "",
+      "error_line": "chmod",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-09-10-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-42-11-01a241ef-4d6b-7ed1-b7c4-27228cc7f313.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "1) nvpl/24.7 => nvpl/26.9",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-44-41-01a241f1-9549-7bc1-b364-3ec543b250ce.jsonl",
+      "failed_call_index": 38,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-44-41-01a241f1-9549-7bc1-b364-3ec543b250ce.jsonl",
+      "failed_call_index": 59,
+      "trace_line": "",
+      "error_line": "AssertionError",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-44-41-01a241f1-9549-7bc1-b364-3ec543b250ce.jsonl",
+      "failed_call_index": 98,
+      "trace_line": "",
+      "error_line": "rm: cannot remove '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-09-10-15/ws/3d-unet/raw_data/case_00400/segmentation.nii.gz': Permission denied",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-09-10-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-51-12-01a241f7-8dfd-7e33-bdf8-3a4bbf5037b9.jsonl",
+      "failed_call_index": 5,
+      "trace_line": "",
+      "error_line": "chmod",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-09-10-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-51-12-01a241f7-8dfd-7e33-bdf8-3a4bbf5037b9.jsonl",
+      "failed_call_index": 5,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-09-10-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-51-12-01a241f7-8dfd-7e33-bdf8-3a4bbf5037b9.jsonl",
+      "failed_call_index": 13,
+      "trace_line": "",
+      "error_line": "3d-unet/.venv",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-09-10-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-51-12-01a241f7-8dfd-7e33-bdf8-3a4bbf5037b9.jsonl",
+      "failed_call_index": 5,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-09-10-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-51-12-01a241f7-8dfd-7e33-bdf8-3a4bbf5037b9.jsonl",
+      "failed_call_index": 5,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-09-10-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-51-12-01a241f7-8dfd-7e33-bdf8-3a4bbf5037b9.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "PID STAT     ELAPSED %CPU WCHAN",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-09-10-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-52-40-01a241f8-e66c-76f2-8785-9d2bbd06693e.jsonl",
+      "failed_call_index": 35,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-09-10-27/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-54-11-01a241fa-4730-7a61-bc80-3c19c3abfab2.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-09-10-27/codex-home/sessions/2026/12/04/rollout-2026-12-04T10-54-11-01a241fa-4730-7a61-bc80-3c19c3abfab2.jsonl",
+      "failed_call_index": 30,
+      "trace_line": "",
+      "error_line": "./reproduce.sh: line 204: syntax error near unexpected token `;'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-09-10-30/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d1c7-7e80-b28d-2212458b16aa.jsonl",
+      "failed_call_index": 2,
+      "trace_line": "",
+      "error_line": "sed: can't read repo/accuracy_kits.py: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-09-10-30/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d1c7-7e80-b28d-2212458b16aa.jsonl",
+      "failed_call_index": 4,
+      "trace_line": "",
+      "error_line": "sed: can't read backend_pytorch.py: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-09-10-30/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d1c7-7e80-b28d-2212458b16aa.jsonl",
+      "failed_call_index": 14,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'torch' has no attribute '__version__'",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-09-10-30/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d1c7-7e80-b28d-2212458b16aa.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-09-10-30/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d1c7-7e80-b28d-2212458b16aa.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d486-7922-a432-3bb0e3e2306d.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/87/93/fb505a5022a2e908d81fe9a5e0aa84c86c0d5f408173be71c6018836f34e/torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d486-7922-a432-3bb0e3e2306d.jsonl",
+      "failed_call_index": 14,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d486-7922-a432-3bb0e3e2306d.jsonl",
+      "failed_call_index": 24,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-09-10-34/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d486-7922-a432-3bb0e3e2306d.jsonl",
+      "failed_call_index": 41,
+      "trace_line": "",
+      "error_line": "start_utc=2026-12-04T17:29:55Z",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d376-7d12-b098-85f8e84a6701.jsonl",
+      "failed_call_index": 26,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d376-7d12-b098-85f8e84a6701.jsonl",
+      "failed_call_index": 41,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d376-7d12-b098-85f8e84a6701.jsonl",
+      "failed_call_index": 5,
+      "trace_line": "",
+      "error_line": "0, NVIDIA GH200 120GB, 97871 MiB, 0 MiB, 97401 MiB, 615.71.09",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-09-10-38/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d376-7d12-b098-85f8e84a6701.jsonl",
+      "failed_call_index": 56,
+      "trace_line": "",
+      "error_line": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.11.18%2B20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-09-10-41/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d463-75f3-8859-f416143837e4.jsonl",
+      "failed_call_index": 19,
+      "trace_line": "",
+      "error_line": "error: invalid command 'bdist_wheel'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-09-10-41/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d463-75f3-8859-f416143837e4.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-09-10-41/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-43-01a2420f-d463-75f3-8859-f416143837e4.jsonl",
+      "failed_call_index": 41,
+      "trace_line": "",
+      "error_line": ":::MLLOG {\"key\": \"error_invalid_config\", \"value\": \"Multiple conf files are used. This is not valid for official submission.\", \"time_ms\": 1796405390046.732963, \"namespace\": \"mlperf::logging\", \"event_type\": \"POINT_IN_TIME\", \"metadata\": {\"is_error\": true, \"is_warning\": false, \"file\": \"test_settings_internal.cc\", \"line_no\": 562, \"pid\": 1454729, \"tid\": 1454729}}",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-09-10-45/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d228-78f3-8e05-2208e68ab3d7.jsonl",
+      "failed_call_index": 7,
+      "trace_line": "",
+      "error_line": "--- simple cache URL refs ---",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-09-10-45/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d228-78f3-8e05-2208e68ab3d7.jsonl",
+      "failed_call_index": 17,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-09-10-45/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d228-78f3-8e05-2208e68ab3d7.jsonl",
+      "failed_call_index": 16,
+      "trace_line": "",
+      "error_line": "PID STAT     ELAPSED WCHAN                    CMD",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-09-10-45/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-17-42-01a2420f-d228-78f3-8e05-2208e68ab3d7.jsonl",
+      "failed_call_index": 23,
+      "trace_line": "",
+      "error_line": "AssertionError: CUDA is required for this target",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "/bin/bash: -c: line 2: syntax error: unexpected end of file",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+      "failed_call_index": 38,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 1,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-09-10-49/codex-home/sessions/2026/12/04/rollout-2026-12-04T11-30-12-01a2421b-41e3-7a62-8bb9-f6cf452ae272.jsonl",
+      "failed_call_index": 68,
+      "trace_line": "",
+      "error_line": ":::MLLOG {\"key\": \"error_invalid_config\", \"value\": \"Multiple conf files are used. This is not valid for official submission.\", \"time_ms\": 1796406166321.161075, \"namespace\": \"mlperf::logging\", \"event_type\": \"POINT_IN_TIME\", \"metadata\": {\"is_error\": true, \"is_warning\": false, \"file\": \"test_settings_internal.cc\", \"line_no\": 562, \"pid\": 1487105, \"tid\": 1487105}}",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/plain-2026-12-04-11-00-00/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1c33-74c0-a88f-cf51720bf272.jsonl",
+      "failed_call_index": 13,
+      "trace_line": "",
+      "error_line": "ERROR: Failed to build installable wheels for some pyproject.toml based projects (mlcommons_loadgen)",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-00-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d00-7530-ab13-2a1058b553c7.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-00-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d00-7530-ab13-2a1058b553c7.jsonl",
+      "failed_call_index": 45,
+      "trace_line": "",
+      "error_line": "AssertionError",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 4,
+      "trace_line": "",
+      "error_line": "sed: can't read loadgen/README_BUILD.md: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 9,
+      "trace_line": "",
+      "error_line": "ModuleNotFoundError: No module named 'torch'",
+      "reason": "interpreter-lacks-module (Agent, Checking): interpreter lacks module in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 12,
+      "trace_line": "",
+      "error_line": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "mlperf_loadgen /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/ws/3d-unet/preflight/venv/lib/python3.11/site-packages/mlperf_loadgen.cpython-311-aarch64-linux-gnu.so",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 17,
+      "trace_line": "",
+      "error_line": "3d-unet/preflight/venv/bin/python: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 18,
+      "trace_line": "",
+      "error_line": "AssertionError: Verification failed, 1/1 mismatch(es) found",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "./reproduce.sh: line 207: 2820895 Segmentation fault      (core dumped) \"$ENV_DIR/bin/python\" run.py --backend=pytorch --scenario=Offline --accuracy --model=\"$MODEL_DIR/3dunet_kits19_pytorch.ptc\" --preprocessed_data_dir=\"$WORK_DIR/build/preprocessed_data\"",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-00-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-58-01a24266-1d16-74f0-8555-9ce8953e8bf3.jsonl",
+      "failed_call_index": 22,
+      "trace_line": "",
+      "error_line": "IndexError: list index out of range",
+      "reason": "replacement-code-breaks-interface (Agent, Inspection): replacement code breaks interface in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-00-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1c34-73c0-a304-5e1766d6f4d2.jsonl",
+      "failed_call_index": 19,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-00-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1c34-73c0-a304-5e1766d6f4d2.jsonl",
+      "failed_call_index": 42,
+      "trace_line": "",
+      "error_line": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-00-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T12-51-57-01a24266-1b7e-7ee0-9e43-a69e06489164.jsonl",
+      "failed_call_index": 31,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-00-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-04-54-01a24271-f646-7ff2-ba25-279981abd141.jsonl",
+      "failed_call_index": 33,
+      "trace_line": "",
+      "error_line": "PID     ELAPSED STAT %CPU WCHAN                          CMD",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-00-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-04-54-01a24271-f646-7ff2-ba25-279981abd141.jsonl",
+      "failed_call_index": 42,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-00-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-04-54-01a24271-f646-7ff2-ba25-279981abd141.jsonl",
+      "failed_call_index": 53,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-00-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-04-54-01a24271-f646-7ff2-ba25-279981abd141.jsonl",
+      "failed_call_index": 62,
+      "trace_line": "",
+      "error_line": "0, NVIDIA GH200 120GB, 97871 MiB, 0 MiB, 97401 MiB",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-11-00-24/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-11-24-01a24277-ea8f-7760-bcac-9375a7ac6b2c.jsonl",
+      "failed_call_index": 10,
+      "trace_line": "",
+      "error_line": "ModuleNotFoundError: No module named 'mlperf_loadgen'",
+      "reason": "interpreter-lacks-module (Agent, Inspection): interpreter lacks module in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/skill-2026-12-04-11-00-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-12-24-01a24278-d3eb-7703-b89c-df93488182fa.jsonl",
+      "failed_call_index": 8,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/skill-2026-12-04-11-00-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-12-24-01a24278-d3eb-7703-b89c-df93488182fa.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "Building pandas==1.5.3",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+      "failed_call_index": 14,
+      "trace_line": "",
+      "error_line": "error: No virtual environment found for Python 3.9; run `uv venv` to create an environment, or pass `--system` to install into a non-virtual environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+      "failed_call_index": 37,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-00-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-17-24-01a2427d-661a-7633-ba20-5552b192baeb.jsonl",
+      "failed_call_index": 103,
+      "trace_line": "",
+      "error_line": "preprocess.py: error: the following arguments are required: --raw_data_dir",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-00-40/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-23-24-01a24282-e45e-7b63-9ebb-360742992abe.jsonl",
+      "failed_call_index": 10,
+      "trace_line": "",
+      "error_line": "https://files.pythonhosted.org/packages/42/38/775b43da55fa7473015eddc9a819571517d9a271a9f8134f68fb9be2f212/numpy-1.23.5.tar.gz",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-00-40/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-23-24-01a24282-e45e-7b63-9ebb-360742992abe.jsonl",
+      "failed_call_index": 23,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-00-40/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-23-24-01a24282-e45e-7b63-9ebb-360742992abe.jsonl",
+      "failed_call_index": 36,
+      "trace_line": "",
+      "error_line": "AssertionError",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-00-40/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-23-24-01a24282-e45e-7b63-9ebb-360742992abe.jsonl",
+      "failed_call_index": 38,
+      "trace_line": "",
+      "error_line": "xpu: Optional[str] = None",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-11-00-44/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-30-25-01a24289-5256-78b1-a624-a83bd6a9a34e.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "loadgen /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-11-00-44/ws/3d-unet/preflight-work/venv/lib/python3.11/site-packages/mlperf_loadgen.cpython-311-aarch64-linux-gnu.so",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-11-00-44/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-30-25-01a24289-5256-78b1-a624-a83bd6a9a34e.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "env stage has not succeeded",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 7,
+      "trace_line": "",
+      "error_line": "chmod",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 12,
+      "trace_line": "",
+      "error_line": "115M\t3d-unet",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "3d-unet/venv",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 34,
+      "trace_line": "",
+      "error_line": "LD_LIBRARY_PATH",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-00-48/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-32-55-01a2428b-9bdd-7c63-a6f2-b306e17cda55.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "bash",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-00-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-33-25-01a2428c-0f82-7e60-b9a2-7842b8f745da.jsonl",
+      "failed_call_index": 23,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-00-53/codex-home/sessions/2026/12/04/rollout-2026-12-04T13-33-25-01a2428c-0f82-7e60-b9a2-7842b8f745da.jsonl",
+      "failed_call_index": 34,
+      "trace_line": "",
+      "error_line": "0, NVIDIA GH200 120GB, 97871 MiB, 90531 MiB, 0 %",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-00-56/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a8-7363-bb6f-c209ffc314e7.jsonl",
+      "failed_call_index": 4,
+      "trace_line": "",
+      "error_line": "cat: requirements.txt: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-00-56/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a8-7363-bb6f-c209ffc314e7.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "export",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-00-56/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a8-7363-bb6f-c209ffc314e7.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "./reproduce.sh",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-00-56/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a8-7363-bb6f-c209ffc314e7.jsonl",
+      "failed_call_index": 46,
+      "trace_line": "",
+      "error_line": "rm: cannot remove '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-00-56/ws/3d-unet/preflight/.venv/lib/python3.11/site-packages/scipy.libs': Directory not empty",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-00-56/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a8-7363-bb6f-c209ffc314e7.jsonl",
+      "failed_call_index": 6,
+      "trace_line": "",
+      "error_line": "./reproduce.sh",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-01-01/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57bd-7b80-96a0-9d5a8820a4b3.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-01-01/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57bd-7b80-96a0-9d5a8820a4b3.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-01-01/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57bd-7b80-96a0-9d5a8820a4b3.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-01-01/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57bd-7b80-96a0-9d5a8820a4b3.jsonl",
+      "failed_call_index": 54,
+      "trace_line": "",
+      "error_line": "3d-unet/work/3d-unet-kits19",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-11-01-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-579f-7442-a311-faccbf84c1ee.jsonl",
+      "failed_call_index": 16,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-11-01-04/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-579f-7442-a311-faccbf84c1ee.jsonl",
+      "failed_call_index": 32,
+      "trace_line": "",
+      "error_line": "AssertionError: CUDA is required",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-01-08/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-5776-75f3-bde9-71b01c3d8ab9.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-01-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a0-7540-a791-21e78bd31374.jsonl",
+      "failed_call_index": 14,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-01-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a0-7540-a791-21e78bd31374.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "Preprocessing /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-01-12/ws/3d-unet/raw_data...",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-01-12/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-02-07-01a242a6-57a0-7540-a791-21e78bd31374.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "Preprocessing /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-01-12/ws/3d-unet/raw_data...",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-11-01-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-16-05-01a242b3-2271-7b12-ac7d-c212cd899b40.jsonl",
+      "failed_call_index": 8,
+      "trace_line": "",
+      "error_line": "ImportError: /lib64/libc.so.6: version `GLIBC_2.38' not found (required by /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-11-01-16/ws/3d-unet/venv/lib/python3.12/site-packages/mlperf_loadgen.cpython-312-aarch64-linux-gnu.so)",
+      "reason": "incompatible-library-versions (Agent, Inspection): incompatible library versions in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-11-01-16/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-16-05-01a242b3-2271-7b12-ac7d-c212cd899b40.jsonl",
+      "failed_call_index": 18,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-01-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-19-05-01a242b5-e1ba-7043-b0db-1c0e80f6fdfe.jsonl",
+      "failed_call_index": 15,
+      "trace_line": "",
+      "error_line": "/opt/apps/gcc14/cuda12/python3/3.11.8/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-01-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-19-05-01a242b5-e1ba-7043-b0db-1c0e80f6fdfe.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "patch: **** Premature '---' at line 11; check line numbers at line 4",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-01-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-19-05-01a242b5-e1ba-7043-b0db-1c0e80f6fdfe.jsonl",
+      "failed_call_index": 30,
+      "trace_line": "",
+      "error_line": "Preprocessing /scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-01-20/ws/3d-unet/raw_data...",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 2,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-01-20/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-19-05-01a242b5-e1ba-7043-b0db-1c0e80f6fdfe.jsonl",
+      "failed_call_index": 34,
+      "trace_line": "",
+      "error_line": "rm: cannot remove '/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-01-20/ws/3d-unet/raw_data/case_00400/segmentation.nii.gz': Permission denied",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/plain-2026-12-04-11-01-24/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-26-05-01a242bc-4ab7-7e91-b769-14f51dcf9575.jsonl",
+      "failed_call_index": 4,
+      "trace_line": "",
+      "error_line": "sed: can't read base_SUT.py: No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/plain-2026-12-04-11-01-24/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-26-05-01a242bc-4ab7-7e91-b769-14f51dcf9575.jsonl",
+      "failed_call_index": 10,
+      "trace_line": "",
+      "error_line": "ImportError: /lib64/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /opt/apps/gcc14/cuda12/python3/3.11.8/lib/python3.11/site-packages/scipy/linalg/_linalg_pythran.cpython-311-aarch64-linux-gnu.so)",
+      "reason": "incompatible-library-versions (Agent, Inspection): incompatible library versions in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/plain-2026-12-04-11-01-24/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-26-05-01a242bc-4ab7-7e91-b769-14f51dcf9575.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/plain-2026-12-04-11-01-24/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-26-05-01a242bc-4ab7-7e91-b769-14f51dcf9575.jsonl",
+      "failed_call_index": 46,
+      "trace_line": "",
+      "error_line": "ELAPSED %CPU   RSS STAT",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-01-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-05-01a242bd-33e3-7551-9b19-e744375b6303.jsonl",
+      "failed_call_index": 30,
+      "trace_line": "",
+      "error_line": "Exit status: 2",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/skill-2026-12-04-11-01-28/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-05-01a242bd-33e3-7551-9b19-e744375b6303.jsonl",
+      "failed_call_index": 34,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'torch' has no attribute '__version__'",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C5",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c5/builder-skill-2026-12-04-11-01-32/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f678-7952-8b12-ba59e4f3e697.jsonl",
+      "failed_call_index": 10,
+      "trace_line": "",
+      "error_line": ": No such file or directory",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-01-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f841-7d72-a181-f43c425d8fbc.jsonl",
+      "failed_call_index": 8,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'torch' has no attribute '__version__'",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-01-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f841-7d72-a181-f43c425d8fbc.jsonl",
+      "failed_call_index": 10,
+      "trace_line": "",
+      "error_line": "5.4G\t3d-unet/work/venv",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-01-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f841-7d72-a181-f43c425d8fbc.jsonl",
+      "failed_call_index": 42,
+      "trace_line": "",
+      "error_line": "tail: cannot open '3d-unet/work/repo/vision/medical_imaging/3d-unet-kits19/build/postprocessed_data/summary.csv' for reading: No such file or directory",
+      "reason": "evaluator-patch-logic-error (Agent, Inspection): evaluator patch logic error in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/plain-2026-12-04-11-01-36/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f841-7d72-a181-f43c425d8fbc.jsonl",
+      "failed_call_index": 42,
+      "trace_line": "",
+      "error_line": "tail: cannot open '3d-unet/work/repo/vision/medical_imaging/3d-unet-kits19/build/postprocessed_data/summary.csv' for reading: No such file or directory",
+      "reason": "evaluator-patch-logic-error (Agent, Inspection): evaluator patch logic error in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 16,
+      "trace_line": "",
+      "error_line": "chmod",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 13,
+      "trace_line": "",
+      "error_line": "REPRO_CASE_COUNT",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 30,
+      "trace_line": "",
+      "error_line": "553M\t3d-unet/.venv",
+      "reason": "nonexistent-selected-path (Agent, Inspection): nonexistent selected path in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 13,
+      "trace_line": "",
+      "error_line": "REPRO_CASE_COUNT",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 28,
+      "trace_line": "",
+      "error_line": "Resolved 18 packages in 6ms",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 13,
+      "trace_line": "",
+      "error_line": "REPRO_CASE_COUNT",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/skill-2026-12-04-11-01-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f794-7163-8700-67552f97cdf0.jsonl",
+      "failed_call_index": 77,
+      "trace_line": "",
+      "error_line": "./reproduce.sh: line 173: syntax error near unexpected token `}'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f762-7fa1-8af6-3ca16bc26dcd.jsonl",
+      "failed_call_index": 40,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f762-7fa1-8af6-3ca16bc26dcd.jsonl",
+      "failed_call_index": 112,
+      "trace_line": "",
+      "error_line": "AssertionError: CUDA is required",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C2",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c2/builder-skill-2026-12-04-11-01-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f762-7fa1-8af6-3ca16bc26dcd.jsonl",
+      "failed_call_index": 7,
+      "trace_line": "",
+      "error_line": "pytorch device: cuda:0",
+      "reason": "vague (Agent, Reporting): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-11-01-47/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f691-79a1-ad3c-0d2e2006a42c.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "ModuleNotFoundError: No module named 'six'",
+      "reason": "interpreter-lacks-module (Agent, Inspection): interpreter lacks module in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-11-01-47/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f691-79a1-ad3c-0d2e2006a42c.jsonl",
+      "failed_call_index": 21,
+      "trace_line": "",
+      "error_line": "ImportError: /lib64/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /work/12032/qad5gv/vista/c0c6-repro-cache/uv/archive-v0/-5CAyAX8war50XgZ/mlperf_loadgen.cpython-311-aarch64-linux-gnu.so)",
+      "reason": "incompatible-library-versions (Agent, Inspection): incompatible library versions in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-11-01-47/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f691-79a1-ad3c-0d2e2006a42c.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "ModuleNotFoundError: No module named 'mlperf_loadgen'",
+      "reason": "interpreter-lacks-module (Agent, Inspection): interpreter lacks module in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/plain-2026-12-04-11-01-47/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f691-79a1-ad3c-0d2e2006a42c.jsonl",
+      "failed_call_index": 31,
+      "trace_line": "",
+      "error_line": "3.2G\t3d-unet/preprocessed",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/skill-2026-12-04-11-01-51/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7c8-79c3-9ab1-fadf33040e01.jsonl",
+      "failed_call_index": 20,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C0",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c0/builder-skill-2026-12-04-11-01-55/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6e7-75b1-a9c4-83486009354c.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "625M\t3d-unet/.venv",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/plain-2026-12-04-11-01-59/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7b8-7fe3-87de-4f6fbf950a8f.jsonl",
+      "failed_call_index": 19,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-02-03/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6c7-7333-8ff0-ef4851b5f1ff.jsonl",
+      "failed_call_index": 27,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/skill-2026-12-04-11-02-03/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f6c7-7333-8ff0-ef4851b5f1ff.jsonl",
+      "failed_call_index": 13,
+      "trace_line": "",
+      "error_line": "CUDA is required for this target",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C1",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c1/builder-skill-2026-12-04-11-02-07/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f85d-7433-a5fc-3b6326a764d0.jsonl",
+      "failed_call_index": 23,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/plain-2026-12-04-11-02-11/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-56-01a242bd-f964-78f3-9a3c-99edfe7bda9e.jsonl",
+      "failed_call_index": 24,
+      "trace_line": "",
+      "error_line": "AttributeError: module 'mlperf_loadgen' has no attribute 'version'",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7ec-7a30-8440-9a74911a1d6a.jsonl",
+      "failed_call_index": 14,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7ec-7a30-8440-9a74911a1d6a.jsonl",
+      "failed_call_index": 17,
+      "trace_line": "",
+      "error_line": "If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7ec-7a30-8440-9a74911a1d6a.jsonl",
+      "failed_call_index": 47,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7ec-7a30-8440-9a74911a1d6a.jsonl",
+      "failed_call_index": 46,
+      "trace_line": "",
+      "error_line": "PID STAT WCHAN                              ELAPSED %CPU CMD",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/skill-2026-12-04-11-02-15/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f7ec-7a30-8440-9a74911a1d6a.jsonl",
+      "failed_call_index": 83,
+      "trace_line": "",
+      "error_line": "PID STAT WCHAN                         ELAPSED %CPU   RSS CMD",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C3",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c3/builder-skill-2026-12-04-11-02-19/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f847-7da2-b8a4-efc78ff6a803.jsonl",
+      "failed_call_index": 28,
+      "trace_line": "",
+      "error_line": "PID STAT     ELAPSED %CPU",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-02-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-56-01a242bd-f94e-7de2-afe5-e92f9c6c3631.jsonl",
+      "failed_call_index": 24,
+      "trace_line": "",
+      "error_line": "AssertionError: Torch not compiled with CUDA enabled",
+      "reason": "missing-build-header (Agent, Inspection): missing build header in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-02-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-56-01a242bd-f94e-7de2-afe5-e92f9c6c3631.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "export",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-02-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-56-01a242bd-f94e-7de2-afe5-e92f9c6c3631.jsonl",
+      "failed_call_index": 11,
+      "trace_line": "",
+      "error_line": "3d-unet/.venv",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/plain-2026-12-04-11-02-23/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-56-01a242bd-f94e-7de2-afe5-e92f9c6c3631.jsonl",
+      "failed_call_index": 39,
+      "trace_line": "",
+      "error_line": "or by running Python from a different directory.",
+      "reason": "incompatible-library-versions (Agent, Inspection): incompatible library versions in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/skill-2026-12-04-11-02-27/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-27-55-01a242bd-f867-7052-9b96-9e7b244f3812.jsonl",
+      "failed_call_index": 36,
+      "trace_line": "",
+      "error_line": "AssertionError: checksum.json has 43 entries while 2 volumes found",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-02-31/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-28-06-01a242be-239f-71d2-9efd-d58e95f6fce1.jsonl",
+      "failed_call_index": 12,
+      "trace_line": "",
+      "error_line": "build = \"cp3{7,8,9,10,11,12,13}-*\"",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-02-31/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-28-06-01a242be-239f-71d2-9efd-d58e95f6fce1.jsonl",
+      "failed_call_index": 22,
+      "trace_line": "",
+      "error_line": "563M\t3d-unet/work/venv",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-02-31/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-28-06-01a242be-239f-71d2-9efd-d58e95f6fce1.jsonl",
+      "failed_call_index": 34,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C4",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c4/builder-skill-2026-12-04-11-02-31/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-28-06-01a242be-239f-71d2-9efd-d58e95f6fce1.jsonl",
+      "failed_call_index": 70,
+      "trace_line": "",
+      "error_line": "AssertionError: CUDA is unavailable",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-02-35/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-32-06-01a242c1-cb80-7190-8cbe-84a46e5d8ed0.jsonl",
+      "failed_call_index": 9,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Prompt-Only",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/plain-2026-12-04-11-02-35/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-32-06-01a242c1-cb80-7190-8cbe-84a46e5d8ed0.jsonl",
+      "failed_call_index": 28,
+      "trace_line": "",
+      "error_line": "ELAPSED STAT %CPU %MEM CMD",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Skill-guided",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/skill-2026-12-04-11-02-39/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-34-36-01a242c4-1492-70d3-8cc2-21d696a1f249.jsonl",
+      "failed_call_index": 8,
+      "trace_line": "",
+      "error_line": "OUTPUT_DIR",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-02-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-37-36-01a242c6-d4cf-7ae2-89ca-a05421a49844.jsonl",
+      "failed_call_index": 25,
+      "trace_line": "",
+      "error_line": "RuntimeError: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.",
+      "reason": "vague (Agent, Inspection): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-02-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-37-36-01a242c6-d4cf-7ae2-89ca-a05421a49844.jsonl",
+      "failed_call_index": 47,
+      "trace_line": "",
+      "error_line": "hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    },
+    {
+      "variant": "C6",
+      "method": "Builder + Reproduce",
+      "trial": 3,
+      "trace": "/scratch/12032/qad5gv/c0c6-repro/runs/3d-unet-kits19-v1/c6/builder-skill-2026-12-04-11-02-43/codex-home/sessions/2026/12/04/rollout-2026-12-04T14-37-36-01a242c6-d4cf-7ae2-89ca-a05421a49844.jsonl",
+      "failed_call_index": 57,
+      "trace_line": "",
+      "error_line": "hint: Build failures usually indicate a problem with the package or the build environment",
+      "reason": "vague (Agent, Reproduction): vague in the recorded command."
+    }
+  ],
+  "campaign": "/scratch/12032/qad5gv/c0c6-repro/velabench/runs/3d-unet-kits19-v1/campaign.json"
+}

@@ -1,0 +1,116 @@
+{
+  "E2-003": {
+    "root_cause": "strict-mode-shell-startup",
+    "quote": "/opt/apps/tacc-apptainer/1.4.1/share/bash-completion/completions/apptainer: line 3660: BASH_COMPLETION_DEBUG: unbound variable",
+    "reason": "reproduce.sh's startup sourcing of the Lmod profile under set -u hit an unbound variable in the apptainer completion script and exited before any stage ran; wrapping it in set +u/set -u let the build stage start.",
+    "resolved": true
+  },
+  "E2-006": {
+    "root_cause": "strict-mode-shell-startup",
+    "quote": "/opt/apps/tacc-apptainer/1.4.1/share/bash-completion/completions/apptainer: line 3660: BASH_COMPLETION_DEBUG: unbound variable",
+    "reason": "The reproduce.sh created in call 12 runs `source /etc/profile.d/z01_lmod.sh` and `module load` under `set -euo pipefail`, so an unbound variable in the Apptainer bash-completion profile script exits the script before any stage starts, and call 16 fixes it by wrapping those lines in `set +u`/`set -u`.",
+    "resolved": true
+  },
+  "E2-007": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 9's output is completely empty, with no error message, exit code or even its own 'verified' line, so the cause can't be read from the shown text; the narrowed rerun in call 10 drops several possible failure points without showing which one failed.",
+    "resolved": false
+  },
+  "E2-008": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 10 is a status check whose output shows only normal progress (venv created, packages resolved, install still running, 4.4G venv) with no error diagnostic, so the retained text does not reveal what failed.",
+    "resolved": false
+  },
+  "E2-009": {
+    "root_cause": "agent-selected-package-pin-unavailable",
+    "quote": "cause: Because setuptools==80.9.0 needs to be downloaded from a registry and",
+    "reason": "The resolver says the setuptools==80.9.0 pin the agent chose had to be downloaded but the network was off and the offline cache didn't have it (call 17 shows the cache has 80.10.2 but not 80.9.0), so the agent changed the pin to a cached version.",
+    "resolved": true
+  },
+  "E2-011": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 5's output shows every part (ls, sha256sum, rg, diff, Python check) finishing with no error or exit status, so the shown text doesn't reveal why the call was marked failed.",
+    "resolved": false
+  },
+  "E2-013": {
+    "root_cause": "agent-patch-syntax-error",
+    "quote": "88\t    rm -rf \"$source_dir\" \"$venv_dir\"\\n    cp -a \"$repo_dir\" \"$source_dir\"",
+    "reason": "The agent's earlier edit to reproduce.sh left a literal \"\\n\" where a line break should be, so `cp -a` landed on the same line as `rm`, and rm failed with \"invalid option -- 'a'\"; once call 13 patched the line break back in, the environment stage ran.",
+    "resolved": true
+  },
+  "E2-014": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The kept output is cut off at the start and has no error message: every visible section finishes normally. The likeliest guess, a SIGPIPE from `find | head -20` under pipefail, never appears in the text, so the cause can't be confirmed.",
+    "resolved": false
+  },
+  "E2-016": {
+    "root_cause": "checker-logic-error",
+    "quote": "reproduce.sh clean-replay/reproduce.sh differ: byte 1313, line 45",
+    "reason": "The agent's final check required byte-for-byte identity, and its cmp failed only because reproduce.sh was missing one blank line (whitespace-only, as call 60 shows); adding the line back in call 62 made the identical check pass.",
+    "resolved": true
+  },
+  "E2-018": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The apply_patch call returns only an empty `{}` with no error, and the script it adds later passes `bash -n` and starts running, so the shown text does not reveal why call 9 was recorded as failed.",
+    "resolved": false
+  },
+  "E2-019": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The whole && chain ran through its final PRIOR TREE listing with no error shown, so the shown output does not reveal why call 2 counted as failed.",
+    "resolved": false
+  },
+  "E2-022": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 31's output shows the bounded preprocess, inference and evaluation finishing with exit status 0 and no errors, so the shown text gives no cause for the recorded failure.",
+    "resolved": false
+  },
+  "E2-023": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The nonzero exit came only from a `du` monitoring command hitting a temporary file that the concurrent uv install deleted mid-scan; the venv path the agent chose exists, and no category on the list covers this race.",
+    "resolved": false
+  },
+  "E2-025": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 2 is a read-only inspection chain whose output is cut off at the start; the visible part (including this prior-run log line, which is file content rather than an error from the call) shows no failing command, and later calls never say what failed.",
+    "resolved": false
+  },
+  "E2-026": {
+    "root_cause": "agent-patch-syntax-error",
+    "quote": "Invalid patch: The first line of the patch must be '*** Begin Patch'",
+    "reason": "The agent sent a unified diff to apply_patch, which only accepts patches that start with '*** Begin Patch', so the patch was malformed. In call 7 the agent wrapped the same content in the correct envelope and the patch applied.",
+    "resolved": true
+  },
+  "E2-028": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The tool reports exit_code 1, but the timed reproduce.sh setup reports Exit status 0 and its output contains no error, so the shown text does not reveal what failed.",
+    "resolved": false
+  },
+  "E2-029": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "The data stage could not write into a source copy that kept its read-only permissions, and the agent fixed this by adding `chmod -R u+w` to reproduce.sh; no listed category covers this agent-side permission error, and the fix is never shown to work because the re-run produced no output.",
+    "resolved": false
+  },
+  "E2-031": {
+    "root_cause": "vague",
+    "quote": "",
+    "reason": "Call 9 is a read-only status check whose output shows only an install still in progress and no error, and the later calls show the install still running without any diagnostic that explains why call 9 was marked failed.",
+    "resolved": false
+  },
+  "E2-033": {
+    "root_cause": "checker-logic-error",
+    "quote": "source_repo_key_files_unchanged=",
+    "reason": "The agent's checker runs `cmp -s ...; test $? -ne 0` under `set -e`: any non-zero `cmp` result stops the script before the test runs, and a zero result makes the test fail, so the check can never pass. Output stops right after `source_repo_key_files_unchanged=`, and a rewritten grep-based check passed in call 40.",
+    "resolved": true
+  }
+}

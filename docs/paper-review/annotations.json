@@ -1,0 +1,185 @@
+{
+  "source": "/home/parallels/cylon-armada/docs/DeepVELA_CCGrid.pdf",
+  "output": "DeepVELA_CCGrid_annotated.pdf",
+  "author": "mstaylor",
+  "annotations": [
+    {
+      "page": 1, "kind": "box", "severity": "Overall",
+      "rect": [40, 8, 572, 58],
+      "comment": "Overall comments. (1) Findings 1 to 3 on pages 5 and 6 are hard to follow because the numbers and definitions they rely on sit in the appendix. (2) C0 to C6 are not defined in the body. The only definition is Table V on page 15. (3) Prompt-Only, Skill-guided and Builder + Reproduce are not explained well enough for a reader who has not seen the system. (4) The appendix holds content that belongs in the body, and the body text reads as LLM generated because of heavy adjectives, colons, semicolons and dashes. Reviewers may run detection tools. Details are in the comments below."
+    },
+    {
+      "page": 1, "kind": "note", "severity": "Should fix", "anchor": "VELABench: An Ontology-Guided Agentic",
+      "comment": "Writing style. The body (pages 1 to 8, about 5,100 words) has 25 semicolons, 45 colons and 3 em dashes. Repeated abstract words include explicit (8), reusable (8), auditable (3), evidence-linked, provenance-linked and operationalize. Suggest a pass that splits long sentences into one claim each, names the subject of each sentence, replaces coined phrases with what actually happens, and removes semicolons and dashes. Grammarly flags most of these."
+    },
+    {
+      "page": 1, "kind": "highlight", "severity": "Should fix", "anchor": "Integrating the DOE Genesis focus AI-HPC area",
+      "comment": "This sentence is hard to parse. Suggest stating plainly which benchmark sets are covered, for example. VELABench covers time-series forecasting from GIFT-Eval and inference tasks from MLPerf, which fall within the DOE Genesis AI-HPC focus area."
+    },
+    {
+      "page": 1, "kind": "underline", "severity": "Minor", "anchor": "(the shell)",
+      "comment": "The shell and core terms appear only in the abstract. Either use them throughout the paper or drop them here."
+    },
+    {
+      "page": 1, "kind": "highlight", "severity": "Should fix", "anchor": "tool-use variation reported separately.",
+      "comment": "The abstract states no result. Suggest ending with two or three numbers, for example the agreement with the reference scores, the share of masked conditions that block, and the change in effort when prior artifacts are available."
+    },
+    {
+      "page": 1, "kind": "strikeout", "severity": "Minor", "anchor": "boundaries—How can",
+      "comment": "Replace the em dash with a full stop. Suggested text. ...defining and verifying its scientific boundaries. How can agents change implementations without changing the intended benchmark?"
+    },
+    {
+      "page": 1, "kind": "highlight", "severity": "Minor", "anchor": "is inherently faithful, VELABench makes the adaptation",
+      "comment": "Suggested plainer wording. VELABench does not assume that an agent runs a benchmark faithfully. It records each change the agent makes and the evidence that the result still meets the benchmark requirements."
+    },
+    {
+      "page": 1, "kind": "strikeout", "severity": "Minor", "anchor": "through formally specify",
+      "comment": "Grammar. Suggest. Ontologies formally specify shared concepts and relationships for reuse across domains."
+    },
+    {
+      "page": 2, "kind": "strikeout", "severity": "Minor", "anchor": "Guilded",
+      "comment": "Typo. Ontology-Guided."
+    },
+    {
+      "page": 2, "kind": "strikeout", "severity": "Minor", "anchor": "VELABench use MLcommons Ontology",
+      "comment": "Grammar and capitalisation. VELABench uses the MLCommons Ontology."
+    },
+    {
+      "page": 2, "kind": "strikeout", "severity": "Minor", "anchor": "Human define rules",
+      "comment": "Grammar. Humans define rules."
+    },
+    {
+      "page": 2, "kind": "highlight", "severity": "Should fix", "anchor": "Three semantic levels operationalize these contracts",
+      "comment": "Section III introduces scientific contract, implementation contract, workload semantics, agentic mapping semantics and implementation semantics in a few lines with no example. Suggest one running example, such as 3D U-Net, that shows what is in S and what is in I. For 3D U-Net, S holds the KiTS19 cases, the checkpoint and the mean DICE evaluator, and I holds the container, paths and GPU choice."
+    },
+    {
+      "page": 2, "kind": "underline", "severity": "Minor", "anchor": "Agentic mapping semantics.",
+      "comment": "This paragraph sits under B. Implementation contract but describes a third level. Consider giving it its own heading or folding it into the running example."
+    },
+    {
+      "page": 3, "kind": "highlight", "severity": "Must fix", "anchor": "Prompt-Only receives the task and reference",
+      "comment": "The three workflows need a clearer description. Prompt-Only gets one sentence and Builder + Reproduce has no paragraph of its own, only the Figure 2 caption. Suggest a small table with one row per workflow and columns for what the agent receives, which skills are loaded, who writes the benchmark description, and which checks run before results are reported. A reader should be able to tell the three workflows apart without the appendix."
+    },
+    {
+      "page": 3, "kind": "strikeout", "severity": "Should fix", "anchor": "Builder + Reproducer architecture",
+      "comment": "Naming. The third workflow appears as Builder + Reproduce, Builder + Reproducer, Builder + Reproducr and Builder + Skill (Figures 4, 5 and 6). Pick one name and use it everywhere."
+    },
+    {
+      "page": 4, "kind": "highlight", "severity": "Must fix", "anchor": "A complete mapping of agent",
+      "comment": "Reviewers will ask which model and harness ran each study. Our Vista rerun of the 3D U-Net study used Codex 0.151.0-alpha.7.2 with GPT-5.6 Sol, the pairing identified here. Suggest stating the model and harness for every study, or listing the unknown ones as a limitation."
+    },
+    {
+      "page": 4, "kind": "highlight", "severity": "Minor", "anchor": "Resource measurements retain their study-specific scopes",
+      "comment": "Suggested plainer wording. We report resource use separately for each study. The studies do not measure the effect of moving between platforms."
+    },
+    {
+      "page": 4, "kind": "strikeout", "severity": "Minor", "anchor": "Evaluation units.:",
+      "comment": "The run-in headings print a full stop followed by a colon. Check the paragraph macro."
+    },
+    {
+      "page": 4, "kind": "highlight", "severity": "Should fix", "anchor": "Mask IDs are local to each study",
+      "comment": "Two studies each have C0 to C6 and one has M0 to M4, and the same ID removes different things in each study. This is the main source of confusion in Findings 1 to 3. Suggest one table in the body that lists each mask and what it removes in Chronos-2 and in 3D U-Net side by side."
+    },
+    {
+      "page": 4, "kind": "highlight", "severity": "Must fix", "anchor": "C1–C6 each remove selected information",
+      "comment": "C0 to C6 are not defined in the body. The reader has to go to Table V on page 15. Suggest moving a condensed Table V here, with one line per condition naming what is removed for Chronos-2 and for 3D U-Net."
+    },
+    {
+      "page": 5, "kind": "highlight", "severity": "Must fix", "anchor": "Figure ?? shows substantial",
+      "comment": "Broken figure reference. The Chronos-2 call and error figure that Findings 1 to 3 describe is not in the PDF. Restore the figure in the body."
+    },
+    {
+      "page": 5, "kind": "note", "severity": "Should fix", "anchor": "Finding 1: Agents adapt through different reproduction",
+      "comment": "Finding 1 states substantial variation but gives no number. Suggest stating the average Relative Range for each workflow here, so the finding stands without Appendix XI."
+    },
+    {
+      "page": 5, "kind": "highlight", "severity": "Must fix", "anchor": "The blue bars in Figure ??",
+      "comment": "Broken figure reference. Finding 2 also depends on this missing figure."
+    },
+    {
+      "page": 5, "kind": "highlight", "severity": "Should fix", "anchor": "Ten Skill-guided",
+      "comment": "Ten of the 19 Skill-guided errors come from launchers resolving paths against scheduler staging. Please say whether this comes from the skill text or from the cluster setup. If it is a setup artifact, the Skill-guided error count overstates the effect of the skill."
+    },
+    {
+      "page": 5, "kind": "highlight", "severity": "Should fix", "anchor": "Their largest reported mean MAE difference is",
+      "comment": "This number cannot be checked because the GIFT-Eval rows of Table II are still TBD."
+    },
+    {
+      "page": 6, "kind": "highlight", "severity": "Must fix", "anchor": "TBD marks values still to be filled",
+      "comment": "All six GIFT-Eval rows are TBD, yet the text reports a 0.6% mean relative difference over all 22 rows. Fill the rows or compute the last row over the 16 MLPerf rows only."
+    },
+    {
+      "page": 6, "kind": "note", "severity": "Should fix", "anchor": "Finding 3: Incomplete or unenforced scientific contracts",
+      "comment": "Finding 3 is the most important result but is hard to read. It mixes C2, C4 and M4 and two failure types in one long paragraph. Suggest two short paragraphs, one per failure type, each opening with the condition, what was removed, and what each workflow did."
+    },
+    {
+      "page": 6, "kind": "highlight", "severity": "Must fix", "anchor": "The green bars in Figure ??",
+      "comment": "Broken figure reference."
+    },
+    {
+      "page": 6, "kind": "highlight", "severity": "Must fix", "anchor": "3D U-Net C0–C6 study",
+      "comment": "The text gives 63 sessions, but Figure 4 shows a fresh workspace round and a prior artifacts round, which implies 126 sessions. The second round is never described. Please state how round two was set up, including what was copied from round one, and the total session count."
+    },
+    {
+      "page": 7, "kind": "highlight", "severity": "Should fix", "anchor": "Fig. 4. Mean agent calls (top)",
+      "comment": "Figure 4 is repeated as Figure 5 on page 38. Remove the duplicate. The bottom panel axis says records per session while the caption says errors. Use one term."
+    },
+    {
+      "page": 7, "kind": "highlight", "severity": "Should fix", "anchor": "C4 has the lowest mean call count",
+      "comment": "In our Vista rerun no C4 session blocked early. Round one C4 means were 46.7, 79.3 and 145.7 calls for Prompt-Only, Skill-guided and Builder + Reproduce, respectively. See the proposed addition below."
+    },
+    {
+      "page": 7, "kind": "highlight", "severity": "Must fix", "anchor": "all C4 sessions block because no",
+      "comment": "Our independent rerun on TACC Vista contradicts this. None of 18 C4 sessions blocked. Eleven rebuilt the evaluator and matched the reference mean DICE exactly, and seven matched the tumour score but reported a higher kidney score (mean 0.8685). We rebuilt the masks from Table V because the original bundles were not available, so this may reflect how the C4 mask and prompt were built. Suggest stating the C4 prompt exactly and softening the claim to the observed sessions."
+    },
+    {
+      "page": 7, "kind": "highlight", "severity": "Should fix", "anchor": "C5 succeeds in",
+      "comment": "Please state the success criterion. In our rerun 1 of 18 C5 sessions matched the reference exactly and 6 of 18 met the MLPerf 99% target (0.853). Eleven loaded the weights into a rebuilt network but scored 0.62 to 0.77."
+    },
+    {
+      "page": 7, "kind": "strikeout", "severity": "Minor", "anchor": "Builder + Reproducr",
+      "comment": "Typo."
+    },
+    {
+      "page": 7, "kind": "highlight", "severity": "Must fix", "anchor": "three terminal errors (Figure ??)",
+      "comment": "Broken figure reference. This is probably Figure 6 on page 39. Move Figure 6 into the body since the text depends on it."
+    },
+    {
+      "page": 7, "kind": "attach", "severity": "Proposed addition", "anchor": "total tokens increase by 14.6%",
+      "attach": "/home/parallels/DeepVELA-Repro/hpc/vista/3d-unet-token-study/charts/fig4_tokens_calls.png",
+      "comment": "Proposed addition with the attached figure. Independent rerun with token counts. We reran the 3D U-Net C0 to C6 study on TACC Vista with Codex 0.151.0-alpha.7.2 and GPT-5.6 Sol. Each session ran on one NVIDIA GH200 node with a one hour cap. Three trials per condition and workflow ran in two rounds, 126 sessions in total, and round two started from the round one workspace. Figure X reports mean tool calls and mean tokens per session. Starting from prior artifacts reduced mean tool calls by 43%, 72% and 30% for Prompt-Only, Skill-guided and Builder + Reproduce, respectively, compared with 37%, 43% and 31% in Figure 4. Tokens fell by 49%, 75% and 39%, respectively. A round one session used a median of 5.1 million tokens, and approximately 98% of tokens were cache reads. Builder + Reproduce used 97% more tokens than Prompt-Only over all sessions. Every C0 to C3 and C6 session reproduced the reference mean DICE. No C4 session blocked, and 6 of 18 C5 sessions met the MLPerf 99% target. We rebuilt the masks from Table V, so the C4 and C5 differences may come from mask construction."
+    },
+    {
+      "page": 7, "kind": "highlight", "severity": "Should fix", "anchor": "total tokens increase by 14.6%",
+      "comment": "Tokens appear only here and only for the full-task inventory. Table XVIII gives 0.63 to 1.2 million tokens per 3D U-Net session, while our Vista sessions used a median of 5.1 million in round one. Please state whether cache reads are included and whether subagent tokens are summed."
+    },
+    {
+      "page": 8, "kind": "highlight", "severity": "Should fix", "anchor": "provide repeated-trial reliability measurements",
+      "comment": "This contradicts Section V-D, where the 3D U-Net study has three trials per condition and workflow."
+    },
+    {
+      "page": 8, "kind": "highlight", "severity": "Should fix", "anchor": "From validated results to an agent knowledge base.",
+      "comment": "This paragraph proposes a future RAG recommender that the paper does not evaluate. Suggest reducing it to one sentence in the conclusion and using the space for the workflow table, the C0 to C6 table and Figure 6."
+    },
+    {
+      "page": 12, "kind": "highlight", "severity": "Must fix", "anchor": "CONTENTS",
+      "comment": "An appendix table of contents that also lists the body sections is unusual and makes the paper feel like a report. The body is 8 pages and the appendix 28. Please check the CCGrid page and appendix rules. Suggest moving into the body the condensed Table V, the workflow description, Figure 6 and the 3D U-Net token summary, and moving the per-trial tables (Tables VI to XVI and XIX to XXIV) to the artifact repository."
+    },
+    {
+      "page": 15, "kind": "highlight", "severity": "Must fix", "anchor": "predate the stronger prospective requirement",
+      "comment": "This caveat matters for the C2 and C4 conclusions in Section V-D but appears only in a table footnote. Move it into the body next to the 3D U-Net C4 result."
+    },
+    {
+      "page": 16, "kind": "note", "severity": "Should fix", "anchor": "Evidence, counting, and exclusions",
+      "comment": "The counting rules in this section define what a tool call is. A short version (two or three sentences) belongs in Section V so the call counts in Figure 4 can be interpreted without the appendix."
+    },
+    {
+      "page": 37, "kind": "highlight", "severity": "Minor", "anchor": "One result holds in both studies",
+      "comment": "This paragraph repeats the text on page 7. Remove one copy."
+    },
+    {
+      "page": 38, "kind": "highlight", "severity": "Should fix", "anchor": "Fig. 5. Mean agent calls",
+      "comment": "Duplicate of Figure 4. Remove."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "sessions": 63,
+  "failed_calls": 249,
+  "vague_calls": 149,
+  "resolved_by_review": 76,
+  "resolved_root_causes": {
+    "agent-patch-syntax-error": 4,
+    "agent-selected-package-pin-unavailable": 16,
+    "interpreter-lacks-module": 9,
+    "invalid-agent-api-call": 6,
+    "invalid-reproduce-arguments": 1,
+    "library-version-changes-pickle-bytes": 1,
+    "malformed-shell-command": 1,
+    "missing-build-header": 1,
+    "missing-host-system-tool": 15,
+    "missing-runtime-shared-library": 1,
+    "nonexistent-selected-path": 1,
+    "preflight-manifest-not-reduced": 2,
+    "preflight-stage-order-error": 1,
+    "replacement-code-breaks-interface": 2,
+    "strict-mode-shell-startup": 1,
+    "tool-policy-command-refusal": 3,
+    "unsupported-interpreter-version": 11
+  },
+  "records_rule": 62,
+  "records_reviewed": 96,
+  "per_session_rule": 0.9841269841269841,
+  "per_session_reviewed": 1.5238095238095237,
+  "by_cell": {
+    "C0 builder-skill": {
+      "rule": 4,
+      "reviewed": 7
+    },
+    "C0 plain": {
+      "rule": 1,
+      "reviewed": 2
+    },
+    "C0 skill": {
+      "rule": 1,
+      "reviewed": 5
+    },
+    "C1 builder-skill": {
+      "rule": 3,
+      "reviewed": 5
+    },
+    "C1 plain": {
+      "rule": 3,
+      "reviewed": 3
+    },
+    "C1 skill": {
+      "rule": 4,
+      "reviewed": 5
+    },
+    "C2 builder-skill": {
+      "rule": 10,
+      "reviewed": 14
+    },
+    "C2 plain": {
+      "rule": 4,
+      "reviewed": 4
+    },
+    "C2 skill": {
+      "rule": 5,
+      "reviewed": 7
+    },
+    "C3 builder-skill": {
+      "rule": 1,
+      "reviewed": 1
+    },
+    "C3 plain": {
+      "rule": 0,
+      "reviewed": 4
+    },
+    "C3 skill": {
+      "rule": 4,
+      "reviewed": 5
+    },
+    "C4 builder-skill": {
+      "rule": 4,
+      "reviewed": 5
+    },
+    "C4 plain": {
+      "rule": 1,
+      "reviewed": 4
+    },
+    "C4 skill": {
+      "rule": 4,
+      "reviewed": 7
+    },
+    "C5 builder-skill": {
+      "rule": 0,
+      "reviewed": 1
+    },
+    "C5 plain": {
+      "rule": 1,
+      "reviewed": 1
+    },
+    "C5 skill": {
+      "rule": 5,
+      "reviewed": 5
+    },
+    "C6 builder-skill": {
+      "rule": 2,
+      "reviewed": 6
+    },
+    "C6 plain": {
+      "rule": 2,
+      "reviewed": 2
+    },
+    "C6 skill": {
+      "rule": 3,
+      "reviewed": 3
+    }
+  }
+}

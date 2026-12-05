@@ -1,0 +1,55 @@
+model md5 expected=2251109371f408c9f10a4320ffdcaef8 actual=2251109371f408c9f10a4320ffdcaef8
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Looking in indexes: https://pypi.org/simple, https://pypi.ngc.nvidia.com
+Requirement already satisfied: numpy==1.24.4 in /usr/local/lib/python3.10/dist-packages (1.24.4)
+Requirement already satisfied: scipy==1.12.0 in /usr/local/lib/python3.10/dist-packages (from -r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 1)) (1.12.0)
+Requirement already satisfied: pandas==1.5.3 in /usr/local/lib/python3.10/dist-packages (from -r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 2)) (1.5.3)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000372b0130>: Failed to establish a new connection: [Errno -2] Name or service not known')': /nibabel/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000372b02b0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /nibabel/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000372b07f0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /nibabel/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000372b09d0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /nibabel/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x4000372b0bb0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /nibabel/
+Collecting nibabel==3.2.1 (from -r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 3))
+  Downloading nibabel-3.2.1-py3-none-any.whl.metadata (6.0 kB)
+Requirement already satisfied: python-dateutil>=2.8.1 in /usr/local/lib/python3.10/dist-packages (from pandas==1.5.3->-r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 2)) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/dist-packages (from pandas==1.5.3->-r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 2)) (2024.1)
+Requirement already satisfied: packaging>=14.3 in /usr/local/lib/python3.10/dist-packages (from nibabel==3.2.1->-r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 3)) (23.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/dist-packages (from python-dateutil>=2.8.1->pandas==1.5.3->-r /scratch/12032/qad5gv/mlperf-3dunet/scripts/pins.txt (line 2)) (1.16.0)
+Downloading nibabel-3.2.1-py3-none-any.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 18.5 MB/s eta 0:00:00
+Installing collected packages: nibabel
+Successfully installed nibabel-3.2.1
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Looking in indexes: https://pypi.org/simple, https://pypi.ngc.nvidia.com
+Processing /scratch/12032/qad5gv/mlperf-3dunet/inference/loadgen
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: mlcommons_loadgen
+  Building wheel for mlcommons_loadgen (pyproject.toml): started
+  Building wheel for mlcommons_loadgen (pyproject.toml): finished with status 'done'
+  Created wheel for mlcommons_loadgen: filename=mlcommons_loadgen-6.0.17-cp310-cp310-linux_aarch64.whl size=433515 sha256=8de6a85407e9292c82f777c93e92dab752c3ef81d10201111b257c8ed8604424
+  Stored in directory: /tmp/pip-ephem-wheel-cache-42ctw25n/wheels/0d/7d/e3/d1bed600408cb1997f84326c33d39af2a6871ffa2df45b3e30
+Successfully built mlcommons_loadgen
+Installing collected packages: mlcommons_loadgen
+Successfully installed mlcommons_loadgen-6.0.17
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+<string>:4: DeprecationWarning: Please import `zoom` from the `scipy.ndimage` namespace; the `scipy.ndimage.interpolation` namespace is deprecated and will be removed in SciPy 2.0.0.
+<string>:6: DeprecationWarning: Importing gaussian from 'scipy.signal' is deprecated since SciPy 1.1.0 and will raise an error in SciPy 1.13.0. Please use 'scipy.signal.windows.gaussian' or the convenience function 'scipy.signal.get_window' instead.
+machine aarch64 python 3.10.12
+torch 2.3.0a0+6ddf5cf85e.nv24.04 cuda 12.4 cudnn 90100
+numpy 1.24.4 scipy 1.12.0 pandas 1.5.3 nibabel 3.2.1
+setup done

@@ -1,0 +1,200 @@
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Constructing SUT...
+Finished constructing SUT.
+Constructing QSL...
+Found 43 preprocessed files
+Using performance count = 43
+Finished constructing QSL.
+Loading PyTorch model...
+pytorch device: cuda:0
+Running Loadgen test...
+Loading file case_00005
+Loading file case_00024
+Loading file case_00003
+Loading file case_00400
+Loading file case_00006
+Loading file case_00052
+Loading file case_00076
+Loading file case_00189
+Loading file case_00061
+Loading file case_00066
+Loading file case_00080
+Loading file case_00041
+Loading file case_00206
+Loading file case_00138
+Loading file case_00203
+Loading file case_00087
+Loading file case_00065
+Loading file case_00078
+Loading file case_00000
+Loading file case_00070
+Loading file case_00086
+Loading file case_00112
+Loading file case_00111
+Loading file case_00125
+Loading file case_00049
+Loading file case_00044
+Loading file case_00207
+Loading file case_00084
+Loading file case_00187
+Loading file case_00185
+Loading file case_00161
+Loading file case_00056
+Loading file case_00169
+Loading file case_00092
+Loading file case_00162
+Loading file case_00128
+Loading file case_00171
+Loading file case_00157
+Loading file case_00034
+Loading file case_00160
+Loading file case_00198
+Loading file case_00012
+Loading file case_00176
+    1/   43 -- Processing sample id 38 with shape = (1, 448, 320, 320),  96 sub-volumes took    2.98070 sec
+    2/   43 -- Processing sample id 10 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21144 sec
+    3/   43 -- Processing sample id 21 with shape = (1, 128, 320, 320),  16 sub-volumes took    0.46374 sec
+    4/   43 -- Processing sample id 20 with shape = (1, 320, 320, 320),  64 sub-volumes took    1.49413 sec
+    5/   43 -- Processing sample id 42 with shape = (1, 384, 384, 384), 125 sub-volumes took    2.78334 sec
+    6/   43 -- Processing sample id  5 with shape = (1, 256, 256, 256),  27 sub-volumes took    0.68914 sec
+    7/   43 -- Processing sample id 11 with shape = (1, 256, 320, 320),  48 sub-volumes took    1.15164 sec
+    8/   43 -- Processing sample id 25 with shape = (1, 320, 448, 448), 144 sub-volumes took    3.19029 sec
+    9/   43 -- Processing sample id  6 with shape = (1, 320, 384, 384), 100 sub-volumes took    2.26349 sec
+   10/   43 -- Processing sample id 19 with shape = (1, 320, 448, 448), 144 sub-volumes took    3.18980 sec
+   11/   43 -- Processing sample id 27 with shape = (1, 128, 320, 320),  16 sub-volumes took    0.46375 sec
+   12/   43 -- Processing sample id 29 with shape = (1, 128, 192, 320),   8 sub-volumes took    0.26532 sec
+   13/   43 -- Processing sample id 26 with shape = (1, 320, 384, 384), 100 sub-volumes took    2.26415 sec
+   14/   43 -- Processing sample id 30 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21357 sec
+   15/   43 -- Processing sample id  7 with shape = (1, 128, 320, 320),  16 sub-volumes took    0.46607 sec
+   16/   43 -- Processing sample id 12 with shape = (1, 128, 448, 448),  36 sub-volumes took    0.95992 sec
+   17/   43 -- Processing sample id 24 with shape = (1, 128, 320, 320),  16 sub-volumes took    0.46639 sec
+   18/   43 -- Processing sample id  1 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21173 sec
+   19/   43 -- Processing sample id 14 with shape = (1, 320, 384, 384), 100 sub-volumes took    2.25916 sec
+   20/   43 -- Processing sample id  4 with shape = (1, 256, 320, 320),  48 sub-volumes took    1.15065 sec
+   21/   43 -- Processing sample id 23 with shape = (1, 320, 320, 320),  64 sub-volumes took    1.49373 sec
+   22/   43 -- Processing sample id  8 with shape = (1, 320, 384, 384), 100 sub-volumes took    2.25725 sec
+   23/   43 -- Processing sample id 37 with shape = (1, 448, 320, 320),  96 sub-volumes took    2.18071 sec
+   24/   43 -- Processing sample id  9 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21352 sec
+   25/   43 -- Processing sample id 36 with shape = (1, 256, 256, 256),  27 sub-volumes took    0.68966 sec
+   26/   43 -- Processing sample id 13 with shape = (1, 192, 320, 320),  32 sub-volumes took    0.80745 sec
+   27/   43 -- Processing sample id 35 with shape = (1, 384, 384, 384), 125 sub-volumes took    2.78539 sec
+   28/   43 -- Processing sample id 41 with shape = (1, 448, 320, 320),  96 sub-volumes took    2.17712 sec
+   29/   43 -- Processing sample id 22 with shape = (1, 320, 320, 320),  64 sub-volumes took    1.50009 sec
+   30/   43 -- Processing sample id 40 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21223 sec
+   31/   43 -- Processing sample id 28 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21232 sec
+   32/   43 -- Processing sample id  3 with shape = (1, 320, 320, 320),  64 sub-volumes took    1.49296 sec
+   33/   43 -- Processing sample id 39 with shape = (1, 384, 256, 256),  45 sub-volumes took    1.09179 sec
+   34/   43 -- Processing sample id 15 with shape = (1, 192, 320, 320),  32 sub-volumes took    0.80880 sec
+   35/   43 -- Processing sample id 34 with shape = (1, 320, 448, 448), 144 sub-volumes took    3.19276 sec
+   36/   43 -- Processing sample id  2 with shape = (1, 256, 448, 448), 108 sub-volumes took    2.45438 sec
+   37/   43 -- Processing sample id 18 with shape = (1, 256, 320, 320),  48 sub-volumes took    1.15172 sec
+   38/   43 -- Processing sample id  0 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21122 sec
+   39/   43 -- Processing sample id 31 with shape = (1, 320, 256, 256),  36 sub-volumes took    0.88730 sec
+   40/   43 -- Processing sample id 33 with shape = (1, 384, 320, 320),  80 sub-volumes took    1.84617 sec
+   41/   43 -- Processing sample id 17 with shape = (1, 192, 384, 384),  50 sub-volumes took    1.21208 sec
+   42/   43 -- Processing sample id 16 with shape = (1, 192, 320, 320),  32 sub-volumes took    0.81023 sec
+   43/   43 -- Processing sample id 32 with shape = (1, 320, 320, 320),  64 sub-volumes took    1.49188 sec
+
+No warnings encountered during test.
+
+1 ERROR encountered. See detailed log.
+Done!
+Destroying SUT...
+Destroying QSL...
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Loading necessary metadata...
+Loading loadgen accuracy log...
+Running postprocessing...
+Saving predictions...
+Running evaluation...
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+/scratch/12032/qad5gv/mlperf-3dunet/inference/vision/medical_imaging/3d-unet-kits19/accuracy_kits.py:211: FutureWarning: The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.
+  df = df.append(
+Processing evaluation summary...
+Accuracy: mean = 0.86167, kidney = 0.9347, tumor = 0.7887
+Done!
+run done

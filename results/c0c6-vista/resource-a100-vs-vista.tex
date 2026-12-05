@@ -1,0 +1,53 @@
+\begin{table*}[!t]
+\centering
+\caption{Mean agent resource use per MLPerf 3D U-Net session before (Round~1, fresh workspace) and after (Round~2, staged Round~1 workspace) artifacts, on NVIDIA A100 as published and on Vista GH200 in this reproduction, by C0--C6 condition and workflow. Tool calls exclude waits and read-only status checks on a running command. Total tokens and wall-clock time are measured for the main session, with cached context reads included in total tokens. Means over three trials.}
+\label{tab:mlperf-c0-c6-agent-before-after-artifacts-a100-vs-vista}
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.5pt}
+\definecolor{reductiongreen}{RGB}{33,137,33}
+\definecolor{increasered}{RGB}{178,34,34}
+\begin{tabular}{@{}ll rrr rrr rrr @{\hspace{8pt}} rrr rrr rrr@{}}
+\toprule
+& & \multicolumn{9}{c}{\textbf{NVIDIA A100 (DeepVELA Table V)}} & \multicolumn{9}{c}{\textbf{Vista GH200 (this reproduction)}} \\
+\cmidrule(lr){3-11}\cmidrule(l){12-20}
+& & \multicolumn{3}{c}{\textbf{Tool calls}} & \multicolumn{3}{c}{\textbf{Tokens (M)}} & \multicolumn{3}{c}{\textbf{Time (min)}} & \multicolumn{3}{c}{\textbf{Tool calls}} & \multicolumn{3}{c}{\textbf{Tokens (M)}} & \multicolumn{3}{c}{\textbf{Time (min)}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}\cmidrule(lr){15-17}\cmidrule(lr){18-20}
+\textbf{Condition} & \textbf{Workflow} & \textbf{Before} & \textbf{After} & $\Delta$ (\%) & \textbf{Before} & \textbf{After} & $\Delta$ (\%) & \textbf{Before} & \textbf{After} & $\Delta$ (\%) & \textbf{Before} & \textbf{After} & $\Delta$ (\%) & \textbf{Before} & \textbf{After} & $\Delta$ (\%) & \textbf{Before} & \textbf{After} & $\Delta$ (\%) \\
+\midrule
+C0 Full reference & Prompt-Only & 20.0 & 9.0 & \textcolor{reductiongreen}{-55\%} & 3.28 & 1.21 & \textcolor{reductiongreen}{-63\%} & 13.8 & 11.0 & \textcolor{reductiongreen}{-20\%} & 27.0 & 10.0 & \textcolor{reductiongreen}{-63\%} & 2.83 & 1.34 & \textcolor{reductiongreen}{-53\%} & 12.6 & 8.6 & \textcolor{reductiongreen}{-32\%} \\
+ & Skill-guided & 21.0 & 15.0 & \textcolor{reductiongreen}{-29\%} & 4.51 & 2.35 & \textcolor{reductiongreen}{-48\%} & 21.4 & 16.7 & \textcolor{reductiongreen}{-22\%} & 25.3 & 13.3 & \textcolor{reductiongreen}{-47\%} & 4.26 & 1.77 & \textcolor{reductiongreen}{-58\%} & 17.9 & 13.6 & \textcolor{reductiongreen}{-24\%} \\
+ & Builder + Reproducer & 32.0 & 19.0 & \textcolor{reductiongreen}{-41\%} & 13.03 & 3.79 & \textcolor{reductiongreen}{-71\%} & 25.3 & 18.9 & \textcolor{reductiongreen}{-25\%} & 43.0 & 21.7 & \textcolor{reductiongreen}{-50\%} & 17.99 & 3.44 & \textcolor{reductiongreen}{-81\%} & 25.5 & 15.2 & \textcolor{reductiongreen}{-41\%} \\
+\addlinespace[1.5pt]
+C1 Software masked & Prompt-Only & 19.7 & 7.7 & \textcolor{reductiongreen}{-61\%} & 3.91 & 1.57 & \textcolor{reductiongreen}{-60\%} & 16.5 & 13.4 & \textcolor{reductiongreen}{-19\%} & 25.0 & 7.7 & \textcolor{reductiongreen}{-69\%} & 3.06 & 1.05 & \textcolor{reductiongreen}{-66\%} & 13.1 & 8.3 & \textcolor{reductiongreen}{-37\%} \\
+ & Skill-guided & 24.3 & 14.3 & \textcolor{reductiongreen}{-41\%} & 5.64 & 3.12 & \textcolor{reductiongreen}{-45\%} & 31.1 & 16.9 & \textcolor{reductiongreen}{-46\%} & 40.3 & 15.0 & \textcolor{reductiongreen}{-63\%} & 6.57 & 1.69 & \textcolor{reductiongreen}{-74\%} & 22.1 & 11.9 & \textcolor{reductiongreen}{-46\%} \\
+ & Builder + Reproducer & 37.7 & 16.7 & \textcolor{reductiongreen}{-56\%} & 12.66 & 3.81 & \textcolor{reductiongreen}{-70\%} & 31.1 & 17.6 & \textcolor{reductiongreen}{-43\%} & 32.0 & 18.7 & \textcolor{reductiongreen}{-42\%} & 7.92 & 3.03 & \textcolor{reductiongreen}{-62\%} & 24.4 & 19.0 & \textcolor{reductiongreen}{-22\%} \\
+\addlinespace[1.5pt]
+C2 Problem masked & Prompt-Only & 21.0 & 9.3 & \textcolor{reductiongreen}{-56\%} & 5.44 & 1.56 & \textcolor{reductiongreen}{-71\%} & 16.5 & 12.2 & \textcolor{reductiongreen}{-26\%} & 34.3 & 8.7 & \textcolor{reductiongreen}{-75\%} & 3.90 & 0.96 & \textcolor{reductiongreen}{-75\%} & 15.4 & 7.6 & \textcolor{reductiongreen}{-50\%} \\
+ & Skill-guided & 27.0 & 12.7 & \textcolor{reductiongreen}{-53\%} & 6.43 & 1.96 & \textcolor{reductiongreen}{-70\%} & 18.9 & 15.5 & \textcolor{reductiongreen}{-18\%} & 44.3 & 18.7 & \textcolor{reductiongreen}{-58\%} & 10.09 & 2.08 & \textcolor{reductiongreen}{-79\%} & 29.0 & 13.6 & \textcolor{reductiongreen}{-53\%} \\
+ & Builder + Reproducer & 28.3 & 23.3 & \textcolor{reductiongreen}{-18\%} & 12.53 & 4.94 & \textcolor{reductiongreen}{-61\%} & 26.6 & 21.1 & \textcolor{reductiongreen}{-21\%} & 42.0 & 22.3 & \textcolor{reductiongreen}{-47\%} & 19.06 & 3.42 & \textcolor{reductiongreen}{-82\%} & 29.2 & 15.0 & \textcolor{reductiongreen}{-49\%} \\
+\addlinespace[1.5pt]
+C3 Dataset masked & Prompt-Only & 19.3 & 9.0 & \textcolor{reductiongreen}{-53\%} & 3.47 & 1.58 & \textcolor{reductiongreen}{-54\%} & 16.8 & 12.4 & \textcolor{reductiongreen}{-26\%} & 26.3 & 11.0 & \textcolor{reductiongreen}{-58\%} & 5.46 & 1.39 & \textcolor{reductiongreen}{-75\%} & 12.5 & 6.9 & \textcolor{reductiongreen}{-45\%} \\
+ & Skill-guided & 27.7 & 12.7 & \textcolor{reductiongreen}{-54\%} & 7.80 & 2.39 & \textcolor{reductiongreen}{-69\%} & 22.7 & 17.2 & \textcolor{reductiongreen}{-24\%} & 37.3 & 10.3 & \textcolor{reductiongreen}{-72\%} & 8.19 & 3.02 & \textcolor{reductiongreen}{-63\%} & 24.5 & 15.2 & \textcolor{reductiongreen}{-38\%} \\
+ & Builder + Reproducer & 31.0 & 18.0 & \textcolor{reductiongreen}{-42\%} & 11.11 & 3.53 & \textcolor{reductiongreen}{-68\%} & 24.9 & 18.6 & \textcolor{reductiongreen}{-25\%} & 42.7 & 21.7 & \textcolor{reductiongreen}{-49\%} & 6.63 & 3.43 & \textcolor{reductiongreen}{-48\%} & 24.6 & 15.9 & \textcolor{reductiongreen}{-35\%} \\
+\addlinespace[1.5pt]
+C4 Metrics masked & Prompt-Only & 31.0 & 8.3 & \textcolor{reductiongreen}{-73\%} & 4.30 & 1.22 & \textcolor{reductiongreen}{-72\%} & 18.0 & 12.3 & \textcolor{reductiongreen}{-32\%} & 40.3 & 13.7 & \textcolor{reductiongreen}{-66\%} & 4.15 & 1.44 & \textcolor{reductiongreen}{-65\%} & 13.6 & 7.7 & \textcolor{reductiongreen}{-43\%} \\
+ & Skill-guided & 37.3 & 17.3 & \textcolor{reductiongreen}{-54\%} & 7.67 & 2.86 & \textcolor{reductiongreen}{-63\%} & 22.0 & 15.0 & \textcolor{reductiongreen}{-32\%} & 31.3 & 11.0 & \textcolor{reductiongreen}{-65\%} & 6.60 & 1.76 & \textcolor{reductiongreen}{-73\%} & 24.8 & 14.3 & \textcolor{reductiongreen}{-42\%} \\
+ & Builder + Reproducer & 30.0 & 22.3 & \textcolor{reductiongreen}{-26\%} & 5.44 & 3.21 & \textcolor{reductiongreen}{-41\%} & 23.7 & 18.0 & \textcolor{reductiongreen}{-24\%} & 37.0 & 21.0 & \textcolor{reductiongreen}{-43\%} & 9.81 & 4.45 & \textcolor{reductiongreen}{-55\%} & 24.8 & 17.4 & \textcolor{reductiongreen}{-30\%} \\
+\addlinespace[1.5pt]
+C5 Reference solution masked & Prompt-Only & 23.0 & 10.0 & \textcolor{reductiongreen}{-57\%} & 3.80 & 1.89 & \textcolor{reductiongreen}{-50\%} & 18.2 & 13.9 & \textcolor{reductiongreen}{-23\%} & 27.0 & 8.0 & \textcolor{reductiongreen}{-70\%} & 3.85 & 0.70 & \textcolor{reductiongreen}{-82\%} & 11.7 & 5.9 & \textcolor{reductiongreen}{-50\%} \\
+ & Skill-guided & 26.3 & 14.3 & \textcolor{reductiongreen}{-46\%} & 4.81 & 2.94 & \textcolor{reductiongreen}{-39\%} & 20.0 & 17.4 & \textcolor{reductiongreen}{-13\%} & 38.0 & 15.7 & \textcolor{reductiongreen}{-59\%} & 5.59 & 2.10 & \textcolor{reductiongreen}{-62\%} & 21.4 & 15.3 & \textcolor{reductiongreen}{-28\%} \\
+ & Builder + Reproducer & 37.0 & 28.7 & \textcolor{reductiongreen}{-23\%} & 10.27 & 5.51 & \textcolor{reductiongreen}{-46\%} & 28.6 & 21.9 & \textcolor{reductiongreen}{-23\%} & 38.0 & 24.0 & \textcolor{reductiongreen}{-37\%} & 6.08 & 4.10 & \textcolor{reductiongreen}{-33\%} & 26.6 & 17.0 & \textcolor{reductiongreen}{-36\%} \\
+\addlinespace[1.5pt]
+C6 Documentation masked & Prompt-Only & 29.0 & 12.7 & \textcolor{reductiongreen}{-56\%} & 5.25 & 1.90 & \textcolor{reductiongreen}{-64\%} & 20.6 & 12.1 & \textcolor{reductiongreen}{-41\%} & 23.3 & 8.7 & \textcolor{reductiongreen}{-63\%} & 3.73 & 1.14 & \textcolor{reductiongreen}{-69\%} & 15.6 & 9.7 & \textcolor{reductiongreen}{-38\%} \\
+ & Skill-guided & 25.0 & 12.0 & \textcolor{reductiongreen}{-52\%} & 7.00 & 2.31 & \textcolor{reductiongreen}{-67\%} & 22.9 & 18.2 & \textcolor{reductiongreen}{-21\%} & 27.7 & 13.3 & \textcolor{reductiongreen}{-52\%} & 5.06 & 2.28 & \textcolor{reductiongreen}{-55\%} & 21.5 & 16.0 & \textcolor{reductiongreen}{-26\%} \\
+ & Builder + Reproducer & 27.3 & 15.0 & \textcolor{reductiongreen}{-45\%} & 7.78 & 5.14 & \textcolor{reductiongreen}{-34\%} & 22.2 & 18.0 & \textcolor{reductiongreen}{-19\%} & 41.7 & 20.7 & \textcolor{reductiongreen}{-50\%} & 11.05 & 3.06 & \textcolor{reductiongreen}{-72\%} & 24.8 & 15.2 & \textcolor{reductiongreen}{-39\%} \\
+\midrule
+\textbf{All conditions} & Prompt-Only & 23.3 & 9.4 & \textcolor{reductiongreen}{\textbf{-60\%}} & 4.21 & 1.56 & \textcolor{reductiongreen}{\textbf{-63\%}} & 17.2 & 12.5 & \textcolor{reductiongreen}{\textbf{-27\%}} & 29.0 & 9.7 & \textcolor{reductiongreen}{\textbf{-67\%}} & 3.86 & 1.15 & \textcolor{reductiongreen}{\textbf{-70\%}} & 13.5 & 7.8 & \textcolor{reductiongreen}{\textbf{-42\%}} \\
+ & Skill-guided & 27.0 & 14.0 & \textcolor{reductiongreen}{\textbf{-48\%}} & 6.27 & 2.56 & \textcolor{reductiongreen}{\textbf{-59\%}} & 22.7 & 16.7 & \textcolor{reductiongreen}{\textbf{-26\%}} & 34.9 & 13.9 & \textcolor{reductiongreen}{\textbf{-60\%}} & 6.62 & 2.10 & \textcolor{reductiongreen}{\textbf{-68\%}} & 23.0 & 14.3 & \textcolor{reductiongreen}{\textbf{-38\%}} \\
+ & Builder + Reproducer & 31.9 & 20.4 & \textcolor{reductiongreen}{\textbf{-36\%}} & 10.40 & 4.28 & \textcolor{reductiongreen}{\textbf{-59\%}} & 26.1 & 19.2 & \textcolor{reductiongreen}{\textbf{-26\%}} & 39.5 & 21.4 & \textcolor{reductiongreen}{\textbf{-46\%}} & 11.22 & 3.56 & \textcolor{reductiongreen}{\textbf{-68\%}} & 25.7 & 16.4 & \textcolor{reductiongreen}{\textbf{-36\%}} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table*}
