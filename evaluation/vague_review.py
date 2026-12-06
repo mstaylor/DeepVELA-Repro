@@ -97,10 +97,10 @@ def summarize(errors: list[dict], roots: dict[str, dict], reviewed: dict, sessio
             "by_cell": dict(sorted(by_cell.items()))}
 
 
-def claude_judge(model: str) -> Callable[[str], dict | None]:
+def claude_judge(model: str, schema: dict = SCHEMA) -> Callable[[str], dict | None]:
     def ask(prompt: str) -> dict | None:
         done = subprocess.run(["claude", "-p", "--model", model, "--no-session-persistence", "--tools", "",
-                               "--output-format", "json", "--json-schema", json.dumps(SCHEMA)],
+                               "--output-format", "json", "--json-schema", json.dumps(schema)],
                               input=prompt, capture_output=True, text=True, timeout=600)
         try:
             envelope = json.loads(done.stdout)
