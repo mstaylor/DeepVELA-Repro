@@ -23,7 +23,7 @@ The full setup is recorded field by field in [ccgrid-consistency-check-vista.md]
 | Human input | none | none in all 126 sessions |
 | Timeouts | as published | none |
 
-The shared GPU and the aarch64 CPU are the largest differences. Only 2 of the 126 sessions pulled an Apptainer container, one Round 1 C2 Skill-guided session and one Round 1 C5 Builder + Reproducer session. The harness provides no shared container cache, and both agents set the Apptainer cache to a folder inside their own workspace, so the image was not shared between sessions. No Round 2 session pulled a container, because the image was already in the staged Round 1 workspace. Python packages came from the shared warm uv cache, which sessions installed from offline.
+The shared GPU and the aarch64 CPU are the largest differences. As in the A100 study, the harness gives each session its own workspace and provides a warm cache of Python packages and inputs but no container cache. Only 2 of the 126 sessions pulled an Apptainer container, one Round 1 C2 Skill-guided session and one Round 1 C5 Builder + Reproducer session, and each kept the image inside its own workspace. No Round 2 session pulled a container, because the image was already in the staged Round 1 workspace.
 
 ## Agent resource use
 
